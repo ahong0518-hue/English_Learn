@@ -961,35 +961,83 @@ const P_shoot=makePlayer({list:FRAMES,draw:drawFrame,frames:'frames',dots:'dots'
   const sv=el.querySelector('svg');sv.innerHTML=sv.innerHTML.replace(/id="(\w+)"/g,'id="$1_st"').replace(/url\(#(\w+)\)/g,'url(#$1_st)');})();
 const P_lay=makePlayer({list:LAY,draw:drawLay,frames:'framesL',dots:'dotsL',big:'bigFrameL',cap:'bigCapL',btn:'playBtnL',spd:'spdL'});
 // ===== 手部特寫繪圖 =====
-const SK='#eebf94', SKD='#c98e5e', SKL='#f6d3b0', HL='#6b4226';
-function svgDefs(extra=''){return `<defs><radialGradient id="shine" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>
- <pattern id="pebble" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#5c2e00" opacity=".18"/></pattern>
- <radialGradient id="skinG" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="${SKL}"/><stop offset="1" stop-color="${SK}"/></radialGradient>
+const SKIN={base:'#e9b28a',light:'#fad9bd',shade:'#c07a52',deep:'#94573a',line:'#8d5638'};
+const SK=SKIN.base, SKD=SKIN.shade, SKL=SKIN.light, HL=SKIN.line;
+let _uid=0; const uid=p=>p+(++_uid);
+function svgDefs(extra=''){return `<defs>
+ <radialGradient id="ballG" cx="36%" cy="32%" r="72%"><stop offset="0" stop-color="#ffbe78"/><stop offset=".28" stop-color="#f48a36"/><stop offset=".62" stop-color="#d9631c"/><stop offset=".88" stop-color="#9b3f0c"/><stop offset="1" stop-color="#6e2a06"/></radialGradient>
+ <pattern id="pebble" width="4.6" height="4.6" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r=".95" fill="#4a1d02" opacity=".3"/><circle cx="3.5" cy="3.5" r=".95" fill="#4a1d02" opacity=".24"/><circle cx=".9" cy=".9" r=".38" fill="#fff" opacity=".28"/><circle cx="3.2" cy="3.2" r=".38" fill="#fff" opacity=".2"/></pattern>
+ <radialGradient id="skinG" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="${SKIN.light}"/><stop offset=".55" stop-color="${SKIN.base}"/><stop offset="1" stop-color="${SKIN.shade}"/></radialGradient>
+ <linearGradient id="nailG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e7b3a0"/><stop offset=".7" stop-color="#f3cfc0"/><stop offset="1" stop-color="#fbeee6"/></linearGradient>
+ <radialGradient id="bgG" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e3e9f1"/></radialGradient>
+ <filter id="b1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+ <filter id="b2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
+ <filter id="b4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+ <filter id="b8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
  <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  ${['2b8a3e','c92a2a','1971c2','e8590c'].map(c=>`<marker id="ah_${c}" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#${c}"/></marker>`).join('')}${extra}</defs>`;}
+
+// ---- 寫實籃球 ----
 function bigBall(cx,cy,r,rot=0,op=1){
-  const k=r/100;
-  return `<g transform="translate(${cx},${cy}) rotate(${rot})" opacity="${op}">
-   <circle r="${r}" fill="#ef7d1a" stroke="#6b3200" stroke-width="${Math.max(1.5,2.5*k)}"/><circle r="${r}" fill="url(#pebble)"/>
-   <g stroke="#3d1d00" stroke-width="${Math.max(1.6,3.2*k)}" fill="none" stroke-linecap="round">
-    <path d="M${-r} 0 Q0 ${r*.12} ${r} 0"/><path d="M0 ${-r} Q${r*.08} 0 0 ${r}"/>
-    <path d="M${-r*.72} ${-r*.69} Q${-r*.22} 0 ${-r*.72} ${r*.69}"/><path d="M${r*.72} ${-r*.69} Q${r*.22} 0 ${r*.72} ${r*.69}"/></g>
-   <circle r="${r}" fill="url(#shine)"/></g>`;
+  const s=Math.max(1.4,r*.03), id=uid('bc');
+  const seams=`<path d="M${-r} 0 Q0 ${r*.12} ${r} 0"/><path d="M0 ${-r} Q${r*.08} 0 0 ${r}"/><path d="M${-r*.72} ${-r*.69} Q${-r*.22} 0 ${-r*.72} ${r*.69}"/><path d="M${r*.72} ${-r*.69} Q${r*.22} 0 ${r*.72} ${r*.69}"/>`;
+  return `<g opacity="${op}"><ellipse cx="${cx+r*.12}" cy="${cy+r*.14}" rx="${r}" ry="${r}" fill="#000" opacity=".16" filter="url(#b8)"/>
+   <clipPath id="${id}"><circle cx="${cx}" cy="${cy}" r="${r}"/></clipPath>
+   <g clip-path="url(#${id})"><g transform="translate(${cx},${cy}) rotate(${rot})">
+    <circle r="${r}" fill="url(#ballG)"/><circle r="${r}" fill="url(#pebble)"/>
+    <g fill="none" stroke-linecap="round"><g stroke="#ffb06a" stroke-opacity=".38" stroke-width="${s*.55}" transform="translate(${-s*.55},${-s*.55})">${seams}</g>
+    <g stroke="#2a1104" stroke-width="${s}">${seams}</g></g></g>
+    <circle cx="${cx+r*.28}" cy="${cy+r*.32}" r="${r*1.05}" fill="none" stroke="#3a1300" stroke-opacity=".45" stroke-width="${r*.45}" filter="url(#b8)"/>
+    <ellipse cx="${cx-r*.36}" cy="${cy-r*.4}" rx="${r*.2}" ry="${r*.11}" transform="rotate(-35 ${cx-r*.36} ${cy-r*.4})" fill="#fff" opacity=".22" filter="url(#b4)"/>
+   </g><circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#5a2204" stroke-width="1.6"/></g>`;
 }
-// 一根手指：多節、兩段式描邊、指甲、關節紋
+
+// ---- 寫實手指：粗細漸變的管狀外形＋圓柱光影＋關節紋＋指甲 ----
+function tube(pts,w0,w1,flatBase){
+  const L=[0];for(let i=1;i<pts.length;i++)L[i]=L[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y);
+  const tot=L[L.length-1]||1, W=L.map((l,i)=>(w0+(w1-w0)*l/tot)*((i>0&&i<pts.length-1)?1.06:1));
+  const N=pts.map((p,i)=>{const a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1;return pt(-dy/l,dx/l);});
+  const Lp=pts.map((p,i)=>pt(p.x+N[i].x*W[i]/2,p.y+N[i].y*W[i]/2)), Rp=pts.map((p,i)=>pt(p.x-N[i].x*W[i]/2,p.y-N[i].y*W[i]/2));
+  const n=pts.length-1, dE=pt(-N[n].y,N[n].x), dS=pt(N[0].y,-N[0].x), f=v=>v.x.toFixed(1)+' '+v.y.toFixed(1);
+  // 方向修正：dE 應指向手指前進方向
+  const fwd=pt(pts[n].x-pts[n-1].x,pts[n].y-pts[n-1].y); const sgn=(dE.x*fwd.x+dE.y*fwd.y)>0?1:-1;
+  const de=pt(dE.x*sgn,dE.y*sgn), ds=pt(-de.x,-de.y), k=.62;
+  const dS2=(()=>{const b=pt(pts[1].x-pts[0].x,pts[1].y-pts[0].y),l=Math.hypot(b.x,b.y)||1;return pt(-b.x/l,-b.y/l);})();
+  let d=`M${f(Lp[0])}`;
+  for(let i=1;i<=n;i++){const m=pt((Lp[i-1].x+Lp[i].x)/2,(Lp[i-1].y+Lp[i].y)/2);d+=` Q${f(Lp[i-1])} ${f(m)}`;} d+=` L${f(Lp[n])}`;
+  d+=` C${f(pt(Lp[n].x+de.x*W[n]*k,Lp[n].y+de.y*W[n]*k))} ${f(pt(Rp[n].x+de.x*W[n]*k,Rp[n].y+de.y*W[n]*k))} ${f(Rp[n])}`;
+  for(let i=n;i>=1;i--){const m=pt((Rp[i-1].x+Rp[i].x)/2,(Rp[i-1].y+Rp[i].y)/2);d+=` Q${f(Rp[i])} ${f(m)}`;} d+=` L${f(Rp[0])}`;
+  d+= flatBase?' Z':` C${f(pt(Rp[0].x+dS2.x*W[0]*k,Rp[0].y+dS2.y*W[0]*k))} ${f(pt(Lp[0].x+dS2.x*W[0]*k,Lp[0].y+dS2.y*W[0]*k))} ${f(Lp[0])} Z`;
+  return {d,N,W};
+}
+function offsetLine(pts,N,W,k){return pts.map((p,i)=>(p.x+N[i].x*W[i]*k).toFixed(1)+','+(p.y+N[i].y*W[i]*k).toFixed(1)).join(' ');}
 function finger(pts,w,opt={}){
-  const o=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
-  const out=`<polyline points="${o}" fill="none" stroke="${HL}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  let fill=`<polyline points="${o}" fill="none" stroke="${opt.col||SK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
-  fill+=`<polyline points="${o}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="${w*.28}" stroke-linecap="round" transform="translate(${-w*.18},${-w*.12})"/>`;
+  const t=opt.taper??.8, tb=tube(pts,w,w*t,opt.flatBase), id=uid('fc'), col=opt.col||SKIN.base;
+  // 讓亮面朝左上方
+  const s=(tb.N[0].x+tb.N[0].y)<0?1:-1;
+  const out=`<path d="${tb.d}" fill="none" stroke="${SKIN.line}" stroke-width="2.6" stroke-linejoin="round"/>`;
+  let fill=`<clipPath id="${id}"><path d="${tb.d}"/></clipPath><path d="${tb.d}" fill="${col}"/>
+   <g clip-path="url(#${id})" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="${offsetLine(pts,tb.N,tb.W,-s*.5)}" stroke="${SKIN.deep}" stroke-width="${w*.55}" opacity=".45" filter="url(#b2)"/>
+    <polyline points="${offsetLine(pts,tb.N,tb.W,s*.2)}" stroke="${SKIN.light}" stroke-width="${w*.36}" opacity=".85" filter="url(#b2)"/>
+    <polyline points="${offsetLine(pts,tb.N,tb.W,s*.26)}" stroke="#fff" stroke-width="${Math.max(1,w*.09)}" opacity=".45" filter="url(#b1)"/>
+   </g>`;
   // 關節紋
   for(let k=1;k<pts.length-1;k++){
-    const a=pts[k-1],b=pts[k+1],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*w*.32,ny=dx/l*w*.32;
-    fill+=`<path d="M${pts[k].x-nx} ${pts[k].y-ny} Q${pts[k].x+dx/l*2} ${pts[k].y+dy/l*2} ${pts[k].x+nx} ${pts[k].y+ny}" stroke="${SKD}" stroke-width="1.4" fill="none"/>`;
+    const n=tb.N[k],ww=tb.W[k]*.42,p=pts[k],a=pts[k-1],b=pts[k+1],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
+    const arc=(o,op)=>`<path d="M${(p.x-n.x*ww+ux*o).toFixed(1)} ${(p.y-n.y*ww+uy*o).toFixed(1)} Q${(p.x+ux*(o+2.4)).toFixed(1)} ${(p.y+uy*(o+2.4)).toFixed(1)} ${(p.x+n.x*ww+ux*o).toFixed(1)} ${(p.y+n.y*ww+uy*o).toFixed(1)}" stroke="${SKIN.shade}" stroke-width="1.1" fill="none" opacity="${op}"/>`;
+    fill+=arc(-2.2,.85)+arc(1.2,.6)+(opt.back?arc(-5,.4):'');
   }
-  if(opt.nail){const t=pts[pts.length-1],p=pts[pts.length-2],dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx)*180/Math.PI;
-    const c=pt(t.x-dx/l*w*.42+(opt.nailOff||0)*(-dy/l),t.y-dy/l*w*.42+(opt.nailOff||0)*(dx/l));
-    fill+=`<ellipse cx="${c.x}" cy="${c.y}" rx="${w*.42}" ry="${w*.3}" transform="rotate(${a} ${c.x} ${c.y})" fill="#f7dccb" stroke="${SKD}" stroke-width="1.2"/>`;}
+  if(opt.nail){
+    const tp=pts[pts.length-1],pp=pts[pts.length-2],dx=tp.x-pp.x,dy=tp.y-pp.y,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l;
+    const wt=w*t, off=opt.nailOff||0, sc=opt.nailScale||(off?0.55:0.72);
+    const c=pt(tp.x-ux*wt*.42+(-uy)*off,tp.y-uy*wt*.42+ux*off), Ln=wt*.95, Wn=wt*sc, ang=Math.atan2(uy,ux)*180/Math.PI;
+    fill+=`<g transform="translate(${c.x.toFixed(1)},${c.y.toFixed(1)}) rotate(${ang.toFixed(1)})">
+      <path d="M${-Ln/2} ${-Wn/2} Q${Ln/2+1.5} ${-Wn/2-.8} ${Ln/2} 0 Q${Ln/2+1.5} ${Wn/2+.8} ${-Ln/2} ${Wn/2} Q${-Ln/2-1.6} 0 ${-Ln/2} ${-Wn/2} Z" fill="url(#nailG)" stroke="${SKIN.shade}" stroke-width=".9"/>
+      <path d="M${Ln/2-2.6} ${-Wn/2+1} Q${Ln/2+.8} 0 ${Ln/2-2.6} ${Wn/2-1}" stroke="#fff" stroke-width="1.5" fill="none" opacity=".85"/>
+      <ellipse cx="${-Ln/2+1.8}" cy="0" rx="1.6" ry="${Wn*.28}" fill="#fff" opacity=".5"/>
+      <line x1="${-Ln/2+2}" y1="${-Wn*.18}" x2="${Ln/2-3}" y2="${-Wn*.22}" stroke="#fff" stroke-width="1" opacity=".55"/></g>`;
+  }
   return {out,fill};
 }
 function fingerFrom(k,a,len,w,curl=0,opt){
@@ -997,28 +1045,36 @@ function fingerFrom(k,a,len,w,curl=0,opt){
   return finger([k,p1,p2,p3],w,opt);
 }
 function assemble(parts){return parts.map(p=>p.out).join('')+parts.map(p=>p.fill).join('');}
+// 手掌、前臂等面：漸層＋陰影塊（模擬肌肉起伏）
+function skin(d,shades=[],extra=''){
+  const id=uid('sc');
+  return `<clipPath id="${id}"><path d="${d}"/></clipPath><path d="${d}" fill="url(#skinG)" stroke="${SKIN.line}" stroke-width="2.4" stroke-linejoin="round"/>
+   <g clip-path="url(#${id})">${shades.map(([x,y,rx,ry,c,o,r=0])=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})" fill="${c}" opacity="${o}" filter="url(#b8)"/>`).join('')}${extra}</g>`;
+}
 
 // ---- 握球：投籃者後方視角 ----
 function gripFrontSVG(mode='grip'){
-  const bc=pt(202,178), r=122;
-  // 輔助手（左手，在球的左側）
-  const gPalm=`<path d="M58 400 L44 330 C60 300 74 276 84 262 C80 232 84 204 94 182 L124 192 C128 222 122 252 108 274 L118 400 Z" fill="url(#skinG)" stroke="${HL}" stroke-width="3" stroke-linejoin="round"/>`;
-  const gf=[[pt(98,184),22,64,13],[pt(106,182),18,74,14],[pt(113,185),14,70,14],[pt(120,190),8,58,13]].map(([k,a,l,w])=>fingerFrom(k,a,l,w,4,{nail:false}));
-    // 投籃手（右手，手背朝向我們）
-  const arm=`<path d="M182 400 L190 330 L242 330 L238 400 Z" fill="${SK}" stroke="${HL}" stroke-width="3"/>`;
-  const palm=`<path d="M190 334 C176 302 174 264 180 236 Q222 218 266 240 C270 280 258 314 244 334 Z" fill="url(#skinG)" stroke="${HL}" stroke-width="3" stroke-linejoin="round"/>`;
-  const hi=mode==='order';
+  const bc=pt(202,178), r=122, hi=mode==='order';
+  // 輔助手（左手）
+  const gf=[[pt(120,192),8,58,14],[pt(113,186),14,70,15],[pt(106,183),18,74,15],[pt(98,185),22,64,14]].map(([k,a,l,w])=>fingerFrom(k,a,l,w,4,{back:true}));
+  const gPalm=skin("M58 400 L44 330 C60 300 74 276 84 262 C80 232 84 204 92 186 Q108 176 126 194 C128 222 122 252 108 274 L118 400 Z",
+     [[74,300,18,60,SKIN.light,.7,-20],[112,250,10,50,SKIN.deep,.35,-10]]);
+  // 投籃手（右手，手背）
   const fs=[
-    fingerFrom(pt(189,238),-10,82,21,-1,{nail:true,col:hi?'#ffd43b':SK}),
-    fingerFrom(pt(216,230),4,90,22,0,{nail:true,col:hi?'#ffd43b':SK}),
-    fingerFrom(pt(237,233),14,82,20,1,{nail:true}),
-    fingerFrom(pt(258,244),28,64,17,2,{nail:true}),
+    fingerFrom(pt(258,244),28,62,20,2,{nail:true,back:true}),
+    fingerFrom(pt(237,233),14,80,23,1,{nail:true,back:true}),
+    fingerFrom(pt(216,230),4,86,25,0,{nail:true,back:true,col:hi?'#f7c86a':undefined}),
+    fingerFrom(pt(189,238),-10,80,24,-1,{nail:true,back:true,col:hi?'#f7c86a':undefined}),
   ];
-  const thumb=fingerFrom(pt(188,306),-62,74,24,-6,{nail:true});
-  const shadow=`<g opacity=".25" stroke="#3d1d00" stroke-linecap="round" fill="none" transform="translate(6,6)">
-    <polyline points="189,238 175,158" stroke-width="20"/><polyline points="216,230 222,142" stroke-width="20"/><polyline points="237,233 257,155" stroke-width="18"/><polyline points="258,244 288,190" stroke-width="15"/><path d="M190 334 C176 302 174 264 180 236 Q222 218 266 240 C270 280 258 314 244 334 Z" fill="#3d1d00" stroke="none"/></g>`;
-  const knuck=[pt(193,240),pt(215,232),pt(237,235),pt(257,245)].map(p=>`<ellipse cx="${p.x}" cy="${p.y}" rx="7" ry="4" fill="${SKD}" opacity=".45"/>`).join('')+
-    `<path d="M200 300 q20 6 40 -2 M204 312 q16 4 32 -2" stroke="${SKD}" stroke-width="1.5" fill="none" opacity=".7"/>`;
+  const thumb=fingerFrom(pt(192,304),-62,74,27,-6,{nail:true,back:true});
+  const palmD="M190 336 C176 304 174 266 179 242 Q182 230 192 231 Q203 222 215 224 Q227 220 237 228 Q249 228 258 238 Q269 241 267 254 C269 286 258 316 244 336 Z";
+  const tendons=[[189,238],[216,230],[237,233],[258,244]].map(([x,y],k)=>`<path d="M${x} ${y+8} Q${(x+215)/2} ${y+50} ${208+k*8} 334" stroke="${SKIN.shade}" stroke-width="4" fill="none" opacity=".35" filter="url(#b2)"/><path d="M${x-3} ${y+8} Q${(x+212)/2} ${y+50} ${205+k*8} 334" stroke="${SKIN.light}" stroke-width="2" fill="none" opacity=".6" filter="url(#b1)"/>`).join('');
+  const knuck=[pt(190,236),pt(215,228),pt(237,232),pt(257,243)].map(p=>`<ellipse cx="${p.x}" cy="${p.y}" rx="9" ry="6" fill="${SKIN.light}" opacity=".8" filter="url(#b2)"/><path d="M${p.x-6} ${p.y+5} q6 3 12 0" stroke="${SKIN.shade}" stroke-width="1.1" fill="none" opacity=".7"/>`).join('');
+  const palm=skin(palmD,[[200,262,26,40,SKIN.light,.75,-10],[262,290,14,56,SKIN.deep,.4],[222,330,40,10,SKIN.shade,.4]],tendons+knuck);
+  const arm=skin("M180 400 L190 330 L244 330 L240 400 Z",[[198,370,10,40,SKIN.light,.6],[238,370,10,40,SKIN.deep,.35]]);
+  const cid=uid('bcl');
+  const castShadow=`<clipPath id="${cid}"><circle cx="${bc.x}" cy="${bc.y}" r="${r}"/></clipPath><g clip-path="url(#${cid})" filter="url(#b4)" opacity=".38" transform="translate(9,9)" stroke="#2a0e00" stroke-linecap="round" fill="none">
+    <polyline points="189,238 175,158" stroke-width="20"/><polyline points="216,230 222,142" stroke-width="21"/><polyline points="237,233 257,155" stroke-width="19"/><polyline points="258,244 288,190" stroke-width="16"/><path d="${palmD}" fill="#2a0e00" stroke="none"/></g>`;
   let lab='';
   if(mode==='grip'){
     lab=`<line x1="${bc.x}" y1="40" x2="${bc.x}" y2="318" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 6"/>`
@@ -1027,34 +1083,35 @@ function gripFrontSVG(mode='grip'){
      +`<line x1="330" y1="200" x2="262" y2="190" stroke="#2b8a3e" stroke-width="2"/>`+label(332,205,'五指張開','#2b8a3e')+label(332,223,'用指腹撐球','#2b8a3e')
      +`<line x1="330" y1="290" x2="250" y2="290" stroke="#c92a2a" stroke-width="2"/>`+label(332,288,'掌心空出','#c92a2a')+label(332,306,'一點縫','#c92a2a')
      +`<line x1="60" y1="120" x2="104" y2="150" stroke="#2b8a3e" stroke-width="2"/>`+label(4,108,'輔助手放側邊','#2b8a3e')+label(4,126,'只扶不推','#2b8a3e')
-     +`<line x1="70" y1="330" x2="128" y2="270" stroke="#868e96" stroke-width="2"/>`+label(6,350,'大拇指放鬆張開','#495057')
+     +`<line x1="70" y1="330" x2="132" y2="272" stroke="#868e96" stroke-width="2"/>`+label(6,350,'大拇指放鬆張開','#495057')
      +label(150,388,'兩手大拇指約成「T」字','#1c2b4a');
   } else {
     const badge=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">${n}</text>`;
-    lab=`<g filter="url(#glow)"><circle cx="177" cy="160" r="11" fill="#ffd43b" opacity=".9"/><circle cx="222" cy="150" r="11" fill="#ffd43b" opacity=".9"/></g>`
+    lab=`<g filter="url(#glow)"><circle cx="177" cy="160" r="11" fill="#ffd43b" opacity=".8"/><circle cx="222" cy="150" r="11" fill="#ffd43b" opacity=".8"/></g>`
      +badge(222,262,1,'#868e96')+badge(272,170,2,'#1971c2')+badge(199,118,3,'#e8590c')
      +label(300,110,'最後離開','#e8590c')+label(300,128,'（食指、中指）','#e8590c');
   }
-  return `<svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="440" height="400" fill="#f4f7fb"/>
-    ${bigBall(bc.x,bc.y,r)}${gPalm}${assemble(gf)}${shadow}${arm}${assemble([...fs,thumb].map((f,i)=>i<4?{out:f.out,fill:''}:f))}${palm}${fs.map(f=>f.fill).join('')}${thumb.fill}${knuck}${lab}</svg>`;
+  return `<svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="440" height="400" fill="url(#bgG)"/>
+    ${bigBall(bc.x,bc.y,r)}${castShadow}${assemble(gf)}${gPalm}${assemble([thumb])}${assemble(fs)}${arm}${palm}${lab}</svg>`;
 }
 
 // ---- 握球：側面 ✅ / ❌ ----
 function gripSideSVG(ok){
   const bc=ok?pt(120,100):pt(124,116), r=72;
-  const hand=`<path d="M100 182 C130 184 160 190 182 196 C196 200 204 206 208 216 L222 300 L176 300 L170 234 C150 228 120 218 98 202 Z" fill="url(#skinG)" stroke="${HL}" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M150 214 q10 4 18 4" stroke="${SKD}" stroke-width="1.5" fill="none"/>`;
+  const handD="M100 182 C130 184 160 190 182 196 C196 200 204 206 208 216 L222 300 L176 300 L170 234 C150 228 120 218 98 202 Z";
+  const hand=skin(handD,[[150,200,40,10,SKIN.light,.8,8],[132,214,30,9,SKIN.deep,.35,10],[214,262,8,40,SKIN.deep,.35],[186,262,9,40,SKIN.light,.6]],
+    `<path d="M168 232 q12 5 26 2 M170 240 q10 4 22 1" stroke="${SKIN.shade}" stroke-width="1.2" fill="none" opacity=".8"/>`);
   const fpts=ok?[pt(106,190),pt(80,173),pt(62,150),pt(52,122)]:[pt(106,192),pt(76,186),pt(56,174),pt(44,158)];
-  const f=finger(fpts,18,{nail:true,nailOff:-6});
-  const th=finger(ok?[pt(160,198),pt(140,172),pt(128,152)]:[pt(160,200),pt(140,184),pt(126,172)],15,{nail:true,nailOff:-5});
+  const f=finger(fpts,19,{nail:true,nailOff:-6,taper:.82});
+  const th=finger(ok?[pt(160,198),pt(140,172),pt(128,152)]:[pt(160,200),pt(140,184),pt(126,172)],16,{nail:true,nailOff:-5});
   let lab='';
   if(ok){lab=`<polygon points="${[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3;return (122+6*Math.cos(a)).toFixed(1)+','+(178+6*Math.sin(a)).toFixed(1)}).join(' ')}" fill="#ffd43b" stroke="#8a6d00" stroke-width="1.5"/>`
       +`<line x1="128" y1="180" x2="196" y2="150" stroke="#c92a2a" stroke-width="2"/>`+label(196,140,'可塞一支鉛筆','#c92a2a','middle')
       +label(8,250,'手腕後折','#1971c2')+label(8,268,'像端盤子','#1971c2')
       +`<path d="M206 236 A30 30 0 0 0 176 206" fill="none" stroke="#1971c2" stroke-width="2.5"/>`;}
   else{lab=`<path d="M100 150 L150 205 M150 150 L100 205" stroke="#c92a2a" stroke-width="5" opacity=".75"/>`+label(150,250,'掌心貼滿球','#c92a2a');}
-  return `<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="260" height="300" fill="#f4f7fb"/>
-    ${ok?bigBall(bc.x,bc.y,r):''}${hand}${ok?'':bigBall(bc.x,bc.y,r)}${assemble([f,th])}${lab}</svg>`;
+  return `<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="260" height="300" fill="url(#bgG)"/>
+    ${ok?bigBall(bc.x,bc.y,r):''}${hand}${ok?'':bigBall(bc.x,bc.y,r)}${assemble([th,f])}${lab}</svg>`;
 }
 
 // ---- 手腕特寫分格 ----
@@ -1074,10 +1131,10 @@ function drawWrist(p,i){
   const E=pt(130,305), W=mv(E,p.fa,112), a=p.ha, R=46;
   const K=mv(W,a,44), n=dirA(a+90);
   const bc=p.abs?pt(p.abs[0],p.abs[1]):pt(W.x+dirA(a).x*p.ba+n.x*p.bb, W.y+dirA(a).y*p.ba+n.y*p.bb);
-  const fore=finger([E,W],34,{});
-  const palmF=finger([W,K],28,{});
-  const fg=fingerFrom(K,a,58,16,p.c,{nail:true,nailOff:-5});
-  const th=fingerFrom(mv(W,a,16),a+22,30,15,6,{nail:true,nailOff:-4});
+  const fore=finger([E,W],36,{taper:.8,flatBase:true});
+  const palmF=finger([W,mv(W,a,22),K],29,{taper:.95});
+  const fg=fingerFrom(K,a,58,17,p.c,{nail:true,nailOff:-5});
+  const th=fingerFrom(mv(W,a,16),a+22,32,16,6,{nail:true,nailOff:-4});
   const tip=(()=>{const p1=mv(K,a,58*.45),p2=mv(p1,a+p.c,58*.3);return mv(p2,a+p.c*2,58*.25);})();
   let fx='';
   const spin=(c,col='#2b8a3e')=>`<path d="M${c.x+R*.7} ${c.y-R*.95} A${R+10} ${R+10} 0 0 0 ${c.x-R*.95} ${c.y-R*.55}" fill="none" stroke="${col}" stroke-width="3.5" marker-end="url(#ah_2b8a3e)"/>`;
@@ -1088,7 +1145,7 @@ function drawWrist(p,i){
   if(p.ex==='hold'){fx+=`<line x1="${tip.x}" y1="${tip.y}" x2="${tip.x+50}" y2="${tip.y+50}" stroke="#1971c2" stroke-width="2" stroke-dasharray="4 4"/>`+label(272,292,'手指指向籃框','#1971c2','end')+label(8,40,'鵝頸：手腕放鬆下垂','#c92a2a')+spin(bc)
       +'';}
   // 球在手掌那一側：先畫球再畫手（手指會壓在球前面一點，看起來像托著）
-  return `<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="280" height="300" fill="#f4f7fb"/>
+  return `<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="280" height="300" fill="url(#bgG)"/>
     <path d="M${E.x-12} 300 L${E.x+24} 300" stroke="#e8590c" stroke-width="0"/>
     ${bigBall(bc.x,bc.y,R,p.rot)}${assemble([fore,palmF,th,fg])}
     <path d="M${W.x-14} ${W.y+6} q14 6 28 0" stroke="${SKD}" stroke-width="1.6" fill="none"/>
