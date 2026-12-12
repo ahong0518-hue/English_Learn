@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小小射手養成班｜籃球投籃教學講義（國小5年級）</title>
+<style>
+  :root{
+    --orange:#e8590c; --orange-l:#fff1e6; --navy:#1c2b4a; --green:#2b8a3e; --red:#c92a2a;
+    --gray:#495057; --line:#dee2e6; --bg:#fbfaf7;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--bg);color:#222;line-height:1.75}
+  header{background:linear-gradient(135deg,var(--navy),#33507f);color:#fff;padding:28px 20px 22px;text-align:center}
+  header h1{margin:0 0 6px;font-size:1.9rem;letter-spacing:2px}
+  header p{margin:0;opacity:.9}
+  nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:3px solid var(--orange);display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding:8px}
+  nav button{border:none;background:transparent;padding:8px 14px;border-radius:20px;font-size:1rem;cursor:pointer;color:var(--navy);font-family:inherit}
+  nav button.active{background:var(--orange);color:#fff}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 60px}
+  section{display:none}
+  section.show{display:block;animation:fade .3s}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+  h2{color:var(--navy);border-left:8px solid var(--orange);padding-left:12px;margin-top:8px}
+  h3{color:var(--orange);margin-bottom:4px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:14px 0;box-shadow:0 2px 6px rgba(0,0,0,.04)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+  .tip{background:var(--orange-l);border-left:5px solid var(--orange);padding:10px 14px;border-radius:8px;margin:10px 0}
+  .ok{color:var(--green);font-weight:bold}
+  .ng{color:var(--red);font-weight:bold}
+  .chant{font-size:1.35rem;font-weight:bold;text-align:center;color:var(--navy);background:#fff;border:3px dashed var(--orange);border-radius:14px;padding:14px;margin:16px 0}
+  table{width:100%;border-collapse:collapse;background:#fff;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--navy);color:#fff}
+  tr:nth-child(even) td{background:#f8f9fa}
+  .step{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+  .step .n{flex:0 0 38px;height:38px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:1.1rem}
+  .beef{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .beef div{background:#fff;border-radius:14px;padding:14px;border-top:6px solid var(--orange);box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .beef b{font-size:1.8rem;color:var(--orange)}
+  .flip{cursor:pointer;user-select:none}
+  .flip .ans{display:none;margin-top:8px;color:var(--green)}
+  .flip.open .ans{display:block}
+  .flip::after{content:"👉 點我看修正方法";display:block;font-size:.85rem;color:#868e96}
+  .flip.open::after{content:""}
+  .check label{display:flex;gap:10px;align-items:center;padding:8px 6px;border-bottom:1px dashed var(--line);cursor:pointer}
+  .check input{width:22px;height:22px;accent-color:var(--orange)}
+  .bar{height:18px;background:#e9ecef;border-radius:9px;overflow:hidden;margin:8px 0}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#ffa94d,var(--orange));width:0;transition:width .4s}
+  .score{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .score input{width:70px;padding:6px;font-size:1rem;border:1px solid var(--line);border-radius:6px}
+  button.act{background:var(--orange);color:#fff;border:none;border-radius:8px;padding:8px 16px;font-size:1rem;cursor:pointer;font-family:inherit}
+  button.sec{background:#868e96}
+  .timer{font-size:3rem;font-weight:bold;text-align:center;color:var(--navy);font-variant-numeric:tabular-nums}
+  svg{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+  .tag{display:inline-block;background:var(--navy);color:#fff;border-radius:10px;padding:0 8px;font-size:.85rem;margin-right:4px}
+  .frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .frame{background:#fff;border:2px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s}
+  .frame:hover{transform:translateY(-3px);border-color:var(--orange)}
+  .frame .fsvg svg{max-width:none;margin:0}
+  .frame .ft{background:var(--navy);color:#fff;padding:4px 10px;font-weight:bold}
+  .frame .ft b{display:inline-block;background:var(--orange);border-radius:50%;width:24px;height:24px;text-align:center;line-height:24px;margin-right:6px}
+  .frame .fd{padding:6px 10px 10px;font-size:.92rem;line-height:1.55}
+  .player{text-align:center}
+  #bigFrame svg{max-width:440px;border-radius:12px;border:2px solid var(--line)}
+  .pcap{font-size:1.1rem;margin:8px auto;max-width:560px;min-height:3.2em}
+  .pcap b{color:var(--orange)}
+  .pbtns{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+  .dots{margin-top:10px}
+  .dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:#ced4da;margin:0 4px;cursor:pointer}
+  .dots span.on{background:var(--orange)}
+  @media print{nav,button{display:none!important}section{display:block!important;page-break-after:always}}
+</style>
+</head>
+<body><nav style="font-family:-apple-system,'Segoe UI','Microsoft JhengHei',sans-serif;font-size:0.85rem;padding:8px 14px;background:#eef1f6;border-bottom:1px solid #d7dde6;color:#2c3e50"><a href="index.html" style="color:#3d5a80;text-decoration:none">🏠 回首頁</a>&nbsp;›&nbsp; 籃球投籃教學講義</nav>
+<header>
+  <h1>🏀 小小射手養成班</h1>
+  <p>國小5年級｜籃球投籃・上籃動作與技巧教學講義（教練版＋學員練習版）</p>
+</header>
+
+<nav id="nav">
+  <button data-s="s1" class="active">① 教練觀念</button>
+  <button data-s="s2">② 握球</button>
+  <button data-s="s3">③ 站姿與瞄準</button>
+  <button data-s="s4">④ 投籃動作分解</button>
+  <button data-s="sW">⑤ 手腕・手指・球</button>
+  <button data-s="s5">⑥ 發力重點</button>
+  <button data-s="s6">⑦ 常見錯誤</button>
+  <button data-s="sL">⑧ 上籃</button>
+  <button data-s="s7">⑨ 練習方法</button>
+  <button data-s="s8">⑩ 課程規劃</button>
+  <button data-s="s9">⑪ 檢核與評量</button>
+</nav>
+
+<main>
+
+<!-- 1 教練觀念 -->
+<section id="s1" class="show">
+  <h2>教練的教學觀念</h2>
+  <div class="card">
+    <h3>五年級小朋友的身體特性</h3>
+    <ul>
+      <li>手掌還小、上肢力量不足 → 常常「用丟的」或兩手推球，這很正常。</li>
+      <li>學習動作的黃金期（協調性發展快）→ <b>先把姿勢做對，再求投得遠</b>。</li>
+      <li>專注時間約 10–15 分鐘 → 每個練習短、換得快、多用遊戲與計分。</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>器材建議</h3>
+    <ul>
+      <li><b>用 5 號球</b>（國小用球），不要直接用成人 7 號球，手掌握不住就會養成壞習慣。</li>
+      <li>有可調式籃框最好先降低高度；沒有的話就<b>從籃框正下方 1 公尺開始</b>投。</li>
+      <li>一人一球最理想，可減少等待時間、增加出手次數。</li>
+    </ul>
+  </div>
+  <div class="tip">🎯 <b>教學三原則：</b>近距離 → 遠距離；慢動作 → 正常速度；先姿勢 → 再命中率。<br>
+  距離拉遠後姿勢跑掉（例如變成雙手推），就<b>退回上一個距離</b>。</div>
+  <div class="chant">投籃口訣：「穩・看・肘・送」（BEEF）</div>
+  <div class="beef">
+    <div><b>穩</b> Balance<br>雙腳與肩同寬，膝蓋微彎，身體平衡。</div>
+    <div><b>看</b> Eyes<br>眼睛盯著籃框前緣，出手後也不離開。</div>
+    <div><b>肘</b> Elbow<br>投籃手手肘在球的正下方、對準籃框。</div>
+    <div><b>送</b> Follow-through<br>手腕下壓、手指朝籃框，像「把手伸進餅乾罐」。</div>
+  </div>
+
+  <h2>教練怎麼教：示範、觀察、回饋</h2>
+  <div class="grid">
+    <div class="card"><h3>👀 示範與觀察角度</h3>
+      <ul>
+        <li><b>先完整示範一次</b>（正常速度），再<b>慢動作分解</b>示範，最後讓學生跟著做。</li>
+        <li><b>從側面看</b>：手肘 L 型、出手弧線、腳的蹲伸、手停 2 秒。</li>
+        <li><b>從正面看</b>：手腕—手肘—膝蓋—腳尖是否成一直線、手肘有沒有外翻。</li>
+        <li><b>從後面看</b>：球是否直直飛向籃框、有沒有左右偏。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>💬 回饋的方法</h3>
+      <ul>
+        <li><b>一次只改一個重點</b>，改好了再改下一個（優先順序：握球 → 手肘 → 收手 → 下肢）。</li>
+        <li><b>三明治回饋</b>：先稱讚做得好的地方 → 給一個具體建議 → 再鼓勵。<br>例：「你的手有停住，很棒！下一球手肘再往裡面一點，你一定會更準。」</li>
+        <li>稱讚<b>動作</b>而不只是稱讚<b>進球</b>：姿勢對但沒進，也要給肯定。</li>
+        <li>多用<b>提問</b>：「你覺得剛剛那球為什麼偏左？」讓學生自己思考。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>🧩 分層教學（程度不同怎麼辦？）</h3>
+      <ul>
+        <li><b>初學組</b>：籃下 1 公尺、可用較輕的球或降低籃框，重點是姿勢。</li>
+        <li><b>進步組</b>：2～3 公尺五點投籃、持球兩步上籃。</li>
+        <li><b>挑戰組</b>：罰球線、接球投、運球上籃、左手上籃。</li>
+        <li>同一個練習可用「距離」「次數」「時間」調整難度，讓每個人都有成功經驗。</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>⛑️ 安全須知</h2>
+  <div class="card">
+    <ul>
+      <li><b>練習前一定要熱身</b>（5 分鐘），特別是手腕、手指、腳踝；練習後做伸展。</li>
+      <li>指甲剪短；不戴手錶、項鍊、戒指、髮夾；穿有包覆性的運動鞋、綁好鞋帶。</li>
+      <li>場地檢查：地面無積水、砂石；籃架底座周圍淨空；多人投籃時<b>撿球不要衝進別人的投籃區</b>。</li>
+      <li>上籃練習要排隊、保持間隔，<b>落地區淨空</b>，避免踩到球或撞到人。</li>
+      <li>天氣熱要補水；學生說頭暈、身體不舒服立刻休息。</li>
+      <li><b>手指被球戳傷（吃蘿蔔乾）</b>：立刻停止練習、冰敷 15～20 分鐘、抬高；<b>不要拉扯手指</b>。腫痛嚴重或變形要就醫。</li>
+      <li><b>扭到腳踝</b>：停止活動、冰敷、壓迫、抬高，通知家長，必要時就醫。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 2 握球 -->
+<section id="s2">
+  <h2>握球方法</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>✋ 投籃手（慣用手）</h3>
+      <ol>
+        <li>五指自然張開，像抓一個大西瓜。</li>
+        <li>用<b>手指與指腹</b>接觸球，<b>掌心要空出一個小縫</b>（可以塞進一支鉛筆）。</li>
+        <li>食指與中指放在球的中間線附近，最後球從這兩指送出。</li>
+        <li>手腕向後折，讓手背和前臂形成一個「托盤」。</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>🤚 輔助手（非慣用手）</h3>
+      <ol>
+        <li>放在球的<b>側邊</b>，扶著不讓球掉。</li>
+        <li>輔助手<b>只扶不推</b>！出手時輔助手要先離開。</li>
+        <li>兩手大拇指大約呈「T 字」形。</li>
+      </ol>
+    </div>
+  </div>
+  <div class="card">
+    <h3>👀 從投籃者後方看（右手投籃）</h3>
+    <div id="gripFront" style="max-width:460px;margin:0 auto"></div>
+  </div>
+  <div class="card">
+    <h3>🔍 從側面看：掌心要不要貼球？</h3>
+    <div class="grid">
+      <div><div id="gripOK"></div><p style="text-align:center"><span class="ok">✅ 正確：指腹托球、掌心有空隙</span><br>球只碰到手指和手掌上緣，控球最靈活。</p></div>
+      <div><div id="gripNG"></div><p style="text-align:center"><span class="ng">❌ 錯誤：整個掌心貼住球</span><br>手指沒辦法撥球，球沒有旋轉、方向容易歪。</p></div>
+    </div>
+  </div>
+  <div class="tip">🧪 <b>小測驗：</b>握好球後，請隊友從上面輕輕把球拿走——如果你的掌心是濕的、黏滿了球，代表掌心貼太緊了！</div>
+</section>
+
+<!-- 3 站姿與瞄準 -->
+<section id="s3">
+  <h2>站姿與瞄準</h2>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div><b>雙腳與肩同寬</b>，腳尖朝向籃框。慣用手那一側的腳可以稍微往前半個腳掌（右手投→右腳在前）。</div></div>
+    <div class="step"><div class="n">2</div><div><b>膝蓋微彎</b>，像準備要跳起來；重心放在前腳掌，不要站在腳跟上。</div></div>
+    <div class="step"><div class="n">3</div><div><b>上身挺直</b>、肩膀放鬆、正對籃框。</div></div>
+    <div class="step"><div class="n">4</div><div><b>球的位置：</b>在投籃手那一側的額頭前上方（「眼睛上方、看得到籃框」）。</div></div>
+    <div class="step"><div class="n">5</div><div><b>瞄準點：</b>眼睛看籃框<b>前緣</b>（靠近自己的那一邊），想像球要從籃框上方「掉進去」。擦板球則瞄準籃板上小方框的<b>上方角落</b>。</div></div>
+  </div>
+  <div class="card">
+    <h3>投籃手的「L 型」與「一直線」</h3>
+    <p>從側面看：上臂與前臂成 <b>L 型（約 90 度）</b>；從正面看：<b>手腕、手肘、膝蓋、腳尖</b>都對齊籃框，成一直線。</p>
+    <div class="tip">📐 <b>專業小知識：</b>
+      <ul style="margin:4px 0">
+        <li>好的投籃出手角度約 <b>45～55 度</b>，弧線越高、球從上方掉進籃框的「入口」越大。</li>
+        <li>很多人兩腳會<b>自然稍微往左轉一點</b>（右手投籃時），讓右肩、右手肘更容易對準籃框，這是可以的；重點是<b>投籃手那一側</b>要對準。</li>
+        <li>球的旋轉每次出手大約轉 1～2 圈的<b>後旋</b>最理想，可以讓球碰框後「軟化」彈進。</li>
+      </ul>
+    </div>
+    <div id="stanceFig" style="max-width:380px;margin:10px auto"></div>
+    <p style="text-align:center;font-size:.9rem;color:#868e96">側面看：舉球準備出手時的標準姿勢（右手投籃）</p>
+  </div>
+</section>
+
+<!-- 4 動作分解 -->
+<section id="s4">
+  <h2>投籃動作分解（原地單手肩上投籃）</h2>
+  <div class="card">
+    <h3>🎬 連續動作播放（側面看，右手投籃）</h3>
+    <div class="player">
+      <div id="bigFrame"></div>
+      <div class="pcap" id="bigCap"></div>
+      <div class="pbtns">
+        <button class="act" onclick="P_shoot.go(-1)">◀ 上一格</button>
+        <button class="act" id="playBtn" onclick="P_shoot.toggle()">▶ 連續播放</button>
+        <button class="act" onclick="P_shoot.go(1)">下一格 ▶</button>
+        <label style="margin-left:8px">速度
+          <select id="spd" style="font-size:1rem;padding:4px"><option value="1400">慢（教學）</option><option value="800" selected>中</option><option value="400">快（真實速度）</option></select>
+        </label>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🖼️ 七格分解圖（點任一格可放大到上方播放器）</h3>
+    <div class="frames" id="frames"></div>
+    <div class="tip">📷 <b>教練建議：</b>用手機「連拍」或「慢動作」從<b>側面</b>拍下小朋友投籃，和上面七格逐格對照，最容易找出哪一格做錯。</div>
+  </div>
+  <div class="card">
+    <div class="step"><div class="n">1</div><div><span class="tag">準備</span>站穩、握好球，球在胸前，眼睛看籃框。</div></div>
+    <div class="step"><div class="n">2</div><div><span class="tag">下蹲</span>膝蓋彎曲往下「蓄力」，像彈簧壓下去。</div></div>
+    <div class="step"><div class="n">3</div><div><span class="tag">舉球</span>把球舉到額頭前上方，手肘在球下方成 L 型，手腕後折托住球。</div></div>
+    <div class="step"><div class="n">4</div><div><span class="tag">蹬伸</span>腳往地板踩、膝蓋伸直，力量從腳往上傳。</div></div>
+    <div class="step"><div class="n">5</div><div><span class="tag">推送</span>手臂往<b>前上方</b>伸直（不是往前直推），手肘最後打直。</div></div>
+    <div class="step"><div class="n">6</div><div><span class="tag">撥球</span>手腕往下壓，<b>食指、中指</b>最後撥球，讓球產生「倒轉（向後旋）」。</div></div>
+    <div class="step"><div class="n">7</div><div><span class="tag">停住</span>手停在空中 2 秒，手腕放鬆下垂，像「鵝頸」或「把手伸進高處餅乾罐」；輔助手不動、不跟著推。</div></div>
+  </div>
+  <div class="chant">「蹲下去 → 舉起來 → 推上去 → 壓手腕 → 停 2 秒」</div>
+  <div class="tip">👀 <b>好球的判斷：</b>球在空中慢慢<b>向後旋轉</b>、走<b>高弧線</b>，碰到籃框時容易「軟軟地」彈進去。</div>
+  <div class="card">
+    <h3>🔁 罰球／定點投籃的「出手前例行動作」</h3>
+    <p>職業球員每次罰球前都做一樣的動作，讓身體進入熟悉的節奏。小朋友也可以建立自己的版本（3～5 秒完成）：</p>
+    <div class="step"><div class="n">1</div><div><b>站定</b>：右腳尖對準籃框中心（罰球線上通常有一個小釘點/中點）。</div></div>
+    <div class="step"><div class="n">2</div><div><b>拍球 2 下</b>：感覺手指的觸感，找到球的縫線握好。</div></div>
+    <div class="step"><div class="n">3</div><div><b>深呼吸一次</b>：肩膀放鬆。</div></div>
+    <div class="step"><div class="n">4</div><div><b>看籃框前緣 → 投</b>：心裡默念「穩、看、肘、送」。</div></div>
+    <div class="tip">每次都做<b>一模一樣</b>的順序最重要，內容可以讓小朋友自己決定（例如拍 3 下也可以）。</div>
+  </div>
+  <div class="card">
+    <h3>進階：跳投（學會原地投籃、且命中穩定後）</h3>
+    <ul>
+      <li>動作和原地投籃一樣，只是「蹬地」變成「小跳起來」。</li>
+      <li>在<b>快到最高點時</b>出手，不是跳到最高、停住才出手。</li>
+      <li>原地起跳、原地落下，<b>不要往前或往後飄</b>。五年級先學「小跳投」（跳離地 5～10 公分）即可。</li>
+      <li>上籃請看 <b>⑧ 上籃</b> 分頁。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 上籃 -->
+<section id="sL">
+  <h2>上籃動作分解（右手擦板上籃）</h2>
+  <div class="card">
+    <h3>為什麼要學上籃？</h3>
+    <p>上籃是離籃框最近、<b>命中率最高</b>的得分方式，也是比賽中快攻最常用的技術。五年級學會「兩步上籃＋擦板」，比賽就能多得很多分。</p>
+    <div class="chant">上籃口訣：「一大、二小、三起跳，膝蓋抬高、手送高」</div>
+    <div class="grid">
+      <div class="card"><h3>👣 右手上籃</h3>收球 → <b>右腳</b>大步（一）→ <b>左腳</b>小步（二）起跳 → <b>右膝</b>上抬 → <b>右手</b>放球擦板</div>
+      <div class="card"><h3>👣 左手上籃（從左邊進攻）</h3>收球 → <b>左腳</b>大步（一）→ <b>右腳</b>小步（二）起跳 → <b>左膝</b>上抬 → <b>左手</b>放球擦板</div>
+    </div>
+    <div class="tip">🔑 <b>記法：</b>「起跳腳」和「放球手」是<b>相反邊</b>的（左腳跳→右手放；右腳跳→左手放），就像走路時手腳交叉擺動一樣。</div>
+  </div>
+
+  <div class="card">
+    <h3>🎬 連續動作播放（側面看，從右側 45 度切入）</h3>
+    <div class="player">
+      <div id="bigFrameL"></div>
+      <div class="pcap" id="bigCapL"></div>
+      <div class="pbtns">
+        <button class="act" onclick="P_lay.go(-1)">◀ 上一格</button>
+        <button class="act" id="playBtnL" onclick="P_lay.toggle()">▶ 連續播放</button>
+        <button class="act" onclick="P_lay.go(1)">下一格 ▶</button>
+        <label style="margin-left:8px">速度
+          <select id="spdL" style="font-size:1rem;padding:4px"><option value="1400">慢（教學）</option><option value="800" selected>中</option><option value="450">快（真實速度）</option></select>
+        </label>
+      </div>
+      <div class="dots" id="dotsL"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🖼️ 六格分解圖（點任一格可放大）</h3>
+    <div class="frames" id="framesL"></div>
+    <p style="font-size:.88rem;color:#868e96">※ 示意圖為了讓動作清楚，籃框高度與距離有縮小比例。地上的①②是腳步位置。</p>
+  </div>
+
+  <div class="card">
+    <h3>🎯 擦板瞄準點</h3>
+    <ul>
+      <li>從<b>左右 45 度</b>切入時，瞄準籃板上<b>小方框靠近自己那一側的上角</b>。</li>
+      <li>球要「輕輕放」上去（像把雞蛋放到架子上），不是用力丟；碰板後球會自然掉進籃框。</li>
+      <li>從<b>正面</b>上籃時不擦板，改成直接把球「放進」籃框。</li>
+    </ul>
+    <svg viewBox="0 0 360 220" role="img" aria-label="籃板瞄準點示意">
+      <rect x="40" y="10" width="280" height="170" rx="6" fill="#f8f9fa" stroke="#495057" stroke-width="4"/>
+      <rect x="135" y="80" width="90" height="70" fill="none" stroke="#c92a2a" stroke-width="4"/>
+      <ellipse cx="180" cy="160" rx="42" ry="9" fill="none" stroke="#e8590c" stroke-width="5"/>
+      <path d="M140 165 L150 205 M160 168 L165 210 M180 169 L180 212 M200 168 L195 210 M220 165 L210 205" stroke="#adb5bd" stroke-width="2"/>
+      <circle cx="217" cy="88" r="11" fill="#2b8a3e" opacity=".85"/>
+      <circle cx="143" cy="88" r="11" fill="#1971c2" opacity=".85"/>
+      <text x="262" y="60" font-size="14" font-weight="bold" fill="#2b8a3e" text-anchor="middle">右邊上籃瞄這裡</text><line x1="250" y1="66" x2="224" y2="82" stroke="#2b8a3e" stroke-width="2"/>
+      <text x="98" y="60" font-size="14" font-weight="bold" fill="#1971c2" text-anchor="middle">左邊上籃瞄這裡</text><line x1="110" y1="66" x2="136" y2="82" stroke="#1971c2" stroke-width="2"/>
+    </svg>
+  </div>
+
+  <div class="card">
+    <h3>📏 規則提醒：走步</h3>
+    <p>運球結束、<b>雙手抓住球（收球）之後，最多只能再走兩步</b>就要投籃或傳球；第三步腳落地就是「走步違例」。練習時請小朋友大聲數「一、二、上！」幫助記憶。</p>
+  </div>
+
+  <h2>上籃常見錯誤（點卡片看解法）</h2>
+  <div class="grid">
+    <div class="card flip"><b class="ng">❌ 同手同腳（右腳跳、右手放）</b><div class="ans">✅ 先做「無球步伐」：地上貼兩個腳印（右大、左小），走 10 次、慢跑 10 次，最後才拿球。口訣「左腳跳、右手放」。</div></div>
+    <div class="card flip"><b class="ng">❌ 走步（收球後走三步）</b><div class="ans">✅ 從「原地一步上籃」開始（直接站在第二步的位置），再加到兩步；大聲數「一、二、上」。</div></div>
+    <div class="card flip"><b class="ng">❌ 往前衝、跳太遠，撞到籃架或跑到底線外</b><div class="ans">✅ 第二步要「小步、踩煞車」，把往前的力量轉成往上；想像「跳上一個高台階」。</div></div>
+    <div class="card flip"><b class="ng">❌ 球拿太低，容易被抄</b><div class="ans">✅ 收球後球放在胸口以上、靠身體，雙手護球；舉球時手臂擋在防守者和球之間。</div></div>
+    <div class="card flip"><b class="ng">❌ 打板太用力，球彈出來</b><div class="ans">✅ 用手腕和手指「輕送」，不要用手臂丟；瞄準小方框上角。</div></div>
+    <div class="card flip"><b class="ng">❌ 低頭看球、看腳</b><div class="ans">✅ 從收球那一刻起，眼睛就要盯著瞄準點；先練步伐熟了，眼睛自然可以抬起來。</div></div>
+    <div class="card flip"><b class="ng">❌ 膝蓋沒抬起來，跳不高</b><div class="ans">✅ 練「拉電梯」：原地左腳起跳、右膝用力往上提到腰的高度，連續 10 次。</div></div>
+    <div class="card flip"><b class="ng">❌ 落地不穩、單腳落地</b><div class="ans">✅ 要求「雙腳落地、膝蓋彎」，落地後停 1 秒再離開，保護膝蓋與腳踝。</div></div>
+  </div>
+
+  <h2>上籃練習進程（由簡單到困難）</h2>
+  <table>
+    <tr><th>階段</th><th>練習名稱</th><th>做法</th><th>目標</th></tr>
+    <tr><td>1</td><td>👣 無球步伐</td><td>地上貼腳印或放呼拉圈，「右大步、左小步、右膝抬」走 → 慢跑。</td><td>連續 10 次不同手同腳</td></tr>
+    <tr><td>2</td><td>🛗 拉電梯</td><td>拿球站好，左腳起跳、右膝上抬、右手把球舉高。</td><td>10 次，膝蓋到腰高</td></tr>
+    <tr><td>3</td><td>☝️ 原地一步上籃</td><td>站在籃下右側、左腳在前，直接起跳擦板。</td><td>10 投 7 中</td></tr>
+    <tr><td>4</td><td>✌️ 持球兩步上籃</td><td>不運球，從右 45 度拿球走「一、二、上」。</td><td>10 投 6 中、無走步</td></tr>
+    <tr><td>5</td><td>🏀 運一下上籃</td><td>距籃框約 3 公尺，運球一次收球兩步上籃。</td><td>10 投 6 中</td></tr>
+    <tr><td>6</td><td>🔁 麥肯練習（Mikan Drill）</td><td>在籃下左右交替：右邊右手、左邊左手連續上籃，球不落地。</td><td>30 秒內進球數</td></tr>
+    <tr><td>7</td><td>🏃 運球上籃</td><td>從中場或三分線外運球切入上籃，左右兩邊都要練。</td><td>左右各 10 次</td></tr>
+    <tr><td>8</td><td>🏁 上籃接力賽</td><td>兩隊排在兩側 45 度，輪流上籃，搶籃板傳給下一位，先進 10 球的隊伍獲勝。</td><td>比賽中仍步伐正確</td></tr>
+  </table>
+  <div class="tip">🏠 <b>上籃回家作業：</b>在家裡空地（或走廊）練「一大、二小、膝蓋抬」無球步伐 20 次，左右各 10 次。</div>
+</section>
+
+<!-- 手腕・手指・球 -->
+<section id="sW">
+  <h2>手腕・手指・球的動作細節</h2>
+  <div class="card">
+    <p>投籃最後那一瞬間（大約 0.1 秒），<b>手腕和手指</b>決定了球的<b>方向、弧度和旋轉</b>。腳和手臂提供「力量」，手腕和手指負責「準度」。這一頁用手部特寫，把這一瞬間放慢來看。</p>
+    <div class="chant">手腕口訣：「後折托盤 → 往上推 → 往下壓 → 鵝頸停」</div>
+  </div>
+
+  <div class="card">
+    <h3>🎬 手部特寫連續播放（側面看，右手、籃框在右邊）</h3>
+    <div class="player">
+      <div id="bigFrameW"></div>
+      <div class="pcap" id="bigCapW"></div>
+      <div class="pbtns">
+        <button class="act" onclick="P_wr.go(-1)">◀ 上一格</button>
+        <button class="act" id="playBtnW" onclick="P_wr.toggle()">▶ 連續播放</button>
+        <button class="act" onclick="P_wr.go(1)">下一格 ▶</button>
+        <label style="margin-left:8px">速度
+          <select id="spdW" style="font-size:1rem;padding:4px"><option value="1500">慢（教學）</option><option value="900" selected>中</option><option value="350">快（真實速度）</option></select>
+        </label>
+      </div>
+      <div class="dots" id="dotsW"></div>
+    </div>
+  </div>
+  <div class="card">
+    <h3>🖼️ 五格特寫分解（點任一格可放大）</h3>
+    <div class="frames" id="framesW"></div>
+  </div>
+
+  <div class="card">
+    <h3>📋 每個階段：手腕、手指、球各在做什麼？</h3>
+    <table>
+      <tr><th>階段</th><th>手腕</th><th>手指</th><th>球</th></tr>
+      <tr><td>① 托球</td><td>往後折約 70～90 度，手背和前臂像「端盤子」</td><td>張開、指腹貼球，掌心留空隙</td><td>穩穩停在指腹上，還沒轉動</td></tr>
+      <tr><td>② 往上推</td><td><b>保持後折</b>，跟著手臂往前上方移動</td><td>不出力，只負責「扶穩」</td><td>跟著手往上、往前移動</td></tr>
+      <tr><td>③ 撥球</td><td>開始<b>快速往前、往下壓</b>（像揮手說再見的最後一下）</td><td>球從手掌上緣<b>滾到指尖</b></td><td>開始產生<b>向後旋轉</b></td></tr>
+      <tr><td>④ 離手</td><td>壓到最底</td><td><b>食指、中指最後碰到球</b>，把球「撥」出去</td><td>帶著後旋往籃框飛，走高弧線</td></tr>
+      <tr><td>⑤ 收手</td><td>完全放鬆下垂（<b>鵝頸</b>），停 2 秒</td><td>自然微彎、<b>指向籃框</b>；食指中指最低</td><td>穩定後旋，約轉 1～3 圈進框</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>☝️ 手指離開球的順序</h3>
+    <div class="grid" style="align-items:center">
+      <div id="fingerOrder" style="max-width:380px;margin:0 auto;width:100%"></div>
+      <div>
+        <div class="step"><div class="n">1</div><div><b>手掌上緣</b>先離開球（手腕開始下壓時）。</div></div>
+        <div class="step"><div class="n">2</div><div><b>小指、無名指</b>接著離開，它們只是幫忙扶住球的側邊。</div></div>
+        <div class="step"><div class="n">3</div><div><b>食指、中指最後離開</b>：球從這兩指的指尖「滾」出去，產生後旋、決定方向。</div></div>
+        <div class="tip">⚠ <b>大拇指不要出力撥球！</b>大拇指撥球會讓球側旋、往左偏（右手投籃時）；小指、無名指撥則容易往右偏。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🌀 球的旋轉與飛行</h3>
+    <div id="spinFig" style="max-width:720px;margin:0 auto"></div>
+    <ul>
+      <li><b>後旋（倒轉）</b>：從側面看，球往籃框飛時，球的上半部往「自己」的方向轉。這是手腕下壓、食指中指撥球的自然結果。</li>
+      <li><b>為什麼要後旋？</b> ① 飛行比較穩，不會晃；② 碰到籃框或籃板時，旋轉會讓球「往下掉」而不是彈出去，教練常說「球比較軟」；③ 每次的旋轉都一樣，命中率就會穩定。</li>
+      <li><b>轉幾圈最好？</b>罰球距離大約轉 <b>1～3 圈</b>即可，不需要刻意轉很快；重點是旋轉要「正」（直直往後轉）。</li>
+      <li><b>沒有旋轉</b>：通常是手腕沒壓、用推的（像推鉛球）。<b>側旋</b>：通常是大拇指或手腕往外翻撥球。</li>
+    </ul>
+    <div class="tip">🔎 <b>怎麼看自己的旋轉？</b>在球上用彩色膠帶貼一圈（或對準球上一條黑線握球），讓這條線<b>橫向</b>放在手指下方投出。從正面或後面看，線條應該<b>保持水平、穩穩地往後轉</b>；如果線條歪斜、搖晃，就是有側旋。</div>
+  </div>
+
+  <h2>手腕手指的常見錯誤（點卡片看解法）</h2>
+  <div class="grid">
+    <div class="card flip"><b class="ng">❌ 手腕沒有下壓（像推鉛球）</b><div class="ans">✅ 球沒旋轉、弧度很平。練「躺著往上投」，只准用手腕和手指把球彈上去。</div></div>
+    <div class="card flip"><b class="ng">❌ 出手時手腕往外翻</b><div class="ans">✅ 球會往右偏、帶側旋。收手時檢查：食指、中指要指向籃框中心，手背朝上不翻轉。</div></div>
+    <div class="card flip"><b class="ng">❌ 大拇指撥球</b><div class="ans">✅ 球往左偏、側旋。投籃前讓大拇指「放鬆張開」，練習時可以把大拇指輕輕翹起來投，感覺食指中指出力。</div></div>
+    <div class="card flip"><b class="ng">❌ 收手時手指亂張、像抓東西</b><div class="ans">✅ 想像「把手伸進高處的餅乾罐」，手指自然垂下、放鬆，停 2 秒。</div></div>
+    <div class="card flip"><b class="ng">❌ 手腕一直沒後折（手掌直立推球）</b><div class="ans">✅ 舉球時先做「端盤子」：手背和前臂要有明顯的折角，球才有空間被撥出去。</div></div>
+    <div class="card flip"><b class="ng">❌ 撥球太用力，球旋轉太快、飛太遠</b><div class="ans">✅ 手腕只負責「最後一點力」，距離交給腳；旋轉 1～3 圈就足夠。</div></div>
+  </div>
+
+  <h2>手腕手指的細部練習</h2>
+  <table>
+    <tr><th>練習</th><th>做法</th><th>注意</th></tr>
+    <tr><td>🍽️ 端盤子定格</td><td>單手把球托在肩上方，手腕後折 5 秒，球不能掉、不能用掌心貼。</td><td>感覺指腹與掌心空隙</td></tr>
+    <tr><td>🛏️ 躺著往上投</td><td>仰躺，單手把球往正上方彈 30～50 公分，用手腕、手指撥，球落回手上。</td><td>球要直直地後旋、垂直落下</td></tr>
+    <tr><td>🎹 指尖撥球</td><td>球在兩手指尖之間快速左右撥動（不碰掌心），30 秒。</td><td>培養指腹的控球感</td></tr>
+    <tr><td>🧱 單手對牆撥</td><td>離牆 50 公分，手臂伸直只用手腕把球撥到牆上再接住，連續 20 次。</td><td>只動手腕，手臂不動</td></tr>
+    <tr><td>📏 膠帶旋轉檢查</td><td>球貼一圈膠帶，籃下 1 公尺單手投，請同學從正面看線條是否水平。</td><td>線條水平、往後轉</td></tr>
+    <tr><td>🦢 鵝頸停格比賽</td><td>每投一球都停住收手，同學檢查「食指中指指向籃框」得 1 分。</td><td>停 2 秒才算</td></tr>
+  </table>
+</section>
+
+<!-- 5 發力 -->
+<section id="s5">
+  <h2>發力重點</h2>
+  <div class="card">
+    <h3>力量是「從腳傳到手指」的連鎖反應</h3>
+    <table>
+      <tr><th>順序</th><th>部位</th><th>動作</th><th>力量占比（給小朋友的想像）</th></tr>
+      <tr><td>1</td><td>腳</td><td>往地板踩</td><td rowspan="2">🔋🔋🔋🔋 約七成力量來自下半身！</td></tr>
+      <tr><td>2</td><td>膝、髖</td><td>由彎到伸直</td></tr>
+      <tr><td>3</td><td>手肘</td><td>往前上方伸直</td><td>🔋🔋 負責方向</td></tr>
+      <tr><td>4</td><td>手腕</td><td>往下壓</td><td rowspan="2">🔋 負責弧度與旋轉（最後的「一點力」）</td></tr>
+      <tr><td>5</td><td>手指</td><td>食指、中指撥出</td></tr>
+    </table>
+  </div>
+  <div class="grid">
+    <div class="card"><h3>✅ 對的感覺</h3>
+      <ul>
+        <li>腳和手「同時」完成，動作像一條流暢的波浪。</li>
+        <li>投遠一點的時候，是<b>腳多蹲一點</b>，不是手更用力。</li>
+        <li>出手後身體微微往上、往前，落地在原處附近。</li>
+      </ul>
+    </div>
+    <div class="card"><h3>❌ 錯的感覺</h3>
+      <ul>
+        <li>腳沒動，全部靠手臂甩 → 球很平、容易打框。</li>
+        <li>先跳完才出手 → 力量斷掉。</li>
+        <li>身體往後倒或往旁邊歪 → 方向跑掉。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip">💡 <b>教練小技巧：</b>投不到籃框的小朋友，先請他「只做腳的蹲跳＋手往上伸」不拿球練 10 次，再拿球投，多數人就能明顯投比較遠。</div>
+</section>
+
+<!-- 6 常見錯誤 -->
+<section id="s6">
+  <h2>常見錯誤與修正（點卡片看解法）</h2>
+  <div class="grid">
+    <div class="card flip"><b class="ng">❌ 兩手一起推球（胸前推）</b><div class="ans">✅ 回到 1 公尺內練單手投；輔助手出手前先「離開」，可在輔助手掌心貼一張貼紙提醒「只扶不推」。</div></div>
+    <div class="card flip"><b class="ng">❌ 手肘往外翻（雞翅膀）</b><div class="ans">✅ 對著牆做「手肘對牆線」練習；想像手肘對準籃框中心。</div></div>
+    <div class="card flip"><b class="ng">❌ 用掌心托球</b><div class="ans">✅ 重做握球小測驗；練「單手托球不掉」10 秒。</div></div>
+    <div class="card flip"><b class="ng">❌ 球太平，常打到籃框前緣</b><div class="ans">✅ 舉球位置提高到額頭前上方；手臂往「天花板方向」伸，想像投過一個高高的彩虹。</div></div>
+    <div class="card flip"><b class="ng">❌ 出手後手馬上放下</b><div class="ans">✅ 規定「手停 2 秒」，隊友幫忙數「一、二」；停不住重投。</div></div>
+    <div class="card flip"><b class="ng">❌ 眼睛跟著球跑</b><div class="ans">✅ 眼睛盯籃框前緣，球進了再看；教練可在籃框掛一個小彩帶當目標。</div></div>
+    <div class="card flip"><b class="ng">❌ 腳沒蹲、只用手</b><div class="ans">✅ 先練「蹲—站—伸手」無球動作；投籃時喊「蹲！」提醒。</div></div>
+    <div class="card flip"><b class="ng">❌ 球偏左偏右</b><div class="ans">✅ 檢查腳尖、膝蓋、手肘是否對準籃框；中指最後離開球。</div></div>
+  </div>
+</section>
+
+<!-- 7 練習方法 -->
+<section id="s7">
+  <h2>練習方法（由簡單到困難）</h2>
+  <table>
+    <tr><th>階段</th><th>練習名稱</th><th>做法</th><th>次數 / 目標</th></tr>
+    <tr><td>1 手感</td><td>🛏️ 躺著往上投</td><td>仰躺，單手把球往正上方投，球要垂直落回手中，練撥球與後旋。</td><td>20 次，球落回手上</td></tr>
+    <tr><td>1 手感</td><td>🧱 對牆單手投</td><td>距牆 1–2 公尺，對著牆上一個目標點單手投，手停 2 秒。</td><td>20 次</td></tr>
+    <tr><td>2 姿勢</td><td>🎯 籃下單手投（Form shooting）</td><td>站籃框正前方 1 公尺，只用投籃手（輔助手放背後）。</td><td>連進 5 球才往後退</td></tr>
+    <tr><td>2 姿勢</td><td>🤝 雙手配合投</td><td>同上距離，加上輔助手，練習「只扶不推」。</td><td>10 投 6 中</td></tr>
+    <tr><td>3 距離</td><td>🌈 五點投籃</td><td>籃下周圍 2–3 公尺擺 5 個角錐（左底角、左45度、正面、右45度、右底角），每點投 3 球。</td><td>記錄 15 投中幾球</td></tr>
+    <tr><td>3 距離</td><td>🪜 退一步挑戰</td><td>投進就往後退一步，沒進就留在原地，看 1 分鐘最遠退到哪裡。</td><td>挑戰自己的紀錄</td></tr>
+    <tr><td>4 遊戲</td><td>🔤 射手接龍</td><td>第一人選一個位置投進，下一人必須在同位置投進，沒進得一個字母（如「射、手、王」），先湊滿三字者淘汰。</td><td>培養壓力下出手</td></tr>
+    <tr><td>4 遊戲</td><td>⏱️ 一分鐘投籃賽</td><td>兩隊各一顆球，在指定位置輪流投，一分鐘內進球多者勝（可用下方計時器）。</td><td>團隊合作＋速度</td></tr>
+    <tr><td>5 進階</td><td>🏃 接球投籃</td><td>隊友傳球，接球時腳就做好準備（蹲），接到馬上投。</td><td>10 投 5 中</td></tr>
+    <tr><td>5 進階</td><td>🏀 擦板上籃</td><td>完整的 8 階段上籃練習請看 <b>⑧ 上籃</b> 分頁。</td><td>左右各 10 次</td></tr>
+    <tr><td>5 進階</td><td>🎯 罰球例行動作</td><td>每次罰球都做同樣的「站定、拍 2 下、深呼吸、投」，連續 10 球。</td><td>記錄 10 投幾中</td></tr>
+  </table>
+  <div class="tip">📊 <b>練習量的建議：</b>一次課程中每位學生<b>出手至少 60～100 次</b>才有明顯進步；所以要盡量一人一球、多籃框分組，減少排隊時間。</div>
+  <div class="card" style="text-align:center">
+    <h3>⏱️ 練習計時器</h3>
+    <div class="timer" id="tm">01:00</div>
+    <div>
+      <button class="act" onclick="setT(30)">30 秒</button>
+      <button class="act" onclick="setT(60)">1 分鐘</button>
+      <button class="act" onclick="setT(120)">2 分鐘</button>
+      <button class="act" id="tbtn" onclick="toggleT()">開始</button>
+      <button class="act sec" onclick="setT(cur0)">重設</button>
+    </div>
+  </div>
+</section>
+
+<!-- 8 課表 -->
+<section id="s8">
+  <h2>一次 40 分鐘的「投籃課」範例</h2>
+  <table>
+    <tr><th>時間</th><th>內容</th><th>重點</th></tr>
+    <tr><td>5 分</td><td>熱身：慢跑、開合跳、手腕手指繞環、原地運球</td><td>預防受傷，手指和手腕要熱開</td></tr>
+    <tr><td>5 分</td><td>手感：躺著往上投、對牆單手投</td><td>撥球、後旋、手停 2 秒</td></tr>
+    <tr><td>10 分</td><td>姿勢：籃下單手投 → 雙手配合投</td><td>BEEF 口訣，教練逐一修正</td></tr>
+    <tr><td>10 分</td><td>距離：五點投籃 / 退一步挑戰</td><td>姿勢跑掉就退回前一個距離</td></tr>
+    <tr><td>7 分</td><td>遊戲：射手接龍 或 一分鐘投籃賽</td><td>開心、有壓力也能用對的姿勢</td></tr>
+    <tr><td>3 分</td><td>收操伸展＋填寫自我檢核</td><td>每人說出今天進步的一個地方</td></tr>
+  </table>
+  <h2>一次 40 分鐘的「上籃課」範例</h2>
+  <table>
+    <tr><th>時間</th><th>內容</th><th>重點</th></tr>
+    <tr><td>5 分</td><td>熱身：慢跑、高抬腿、單腳跳、腳踝繞環</td><td>上籃需要跳躍，膝蓋和腳踝要熱開</td></tr>
+    <tr><td>8 分</td><td>無球步伐 → 拉電梯</td><td>「一大、二小、膝蓋抬」，不同手同腳</td></tr>
+    <tr><td>10 分</td><td>原地一步上籃 → 持球兩步上籃</td><td>瞄準小方框上角、輕輕放</td></tr>
+    <tr><td>10 分</td><td>運一下上籃 / 麥肯練習</td><td>步伐不走步、雙腳落地</td></tr>
+    <tr><td>5 分</td><td>上籃接力賽</td><td>比賽中仍保持正確步伐</td></tr>
+    <tr><td>2 分</td><td>收操＋分享</td><td>說出今天學會的口訣</td></tr>
+  </table>
+
+  <h2>六週進度規劃（每週 1～2 次）</h2>
+  <div class="grid">
+    <div class="card"><h3>第 1 週｜握球與姿勢</h3>握球、站姿、躺著投、對牆投。<br><b>目標：</b>會單手投、手停 2 秒。</div>
+    <div class="card"><h3>第 2 週｜籃下投籃</h3>籃下 1 公尺單手投、雙手配合。<br><b>目標：</b>連進 5 球。</div>
+    <div class="card"><h3>第 3 週｜發力與距離</h3>腳的蹲伸發力、五點投籃。<br><b>目標：</b>2～3 公尺 15 投 6 中。</div>
+    <div class="card"><h3>第 4 週｜上籃步伐</h3>無球步伐、拉電梯、原地一步上籃。<br><b>目標：</b>步伐正確、不同手同腳。</div>
+    <div class="card"><h3>第 5 週｜完整上籃</h3>持球兩步、運一下上籃、麥肯練習；罰球例行動作。<br><b>目標：</b>右側上籃 10 投 6 中。</div>
+    <div class="card"><h3>第 6 週｜綜合應用與評量</h3>接球投、運球上籃、左手上籃（挑戰）、比賽遊戲；用「⑪ 檢核與評量」做期末評量。<br><b>目標：</b>比賽中也能用正確姿勢出手。</div>
+  </div>
+  <div class="tip">🏠 <b>回家作業（每天 5 分鐘）：</b>躺在床上往上投 20 次（可用軟球），對著鏡子練舉球 L 型與停 2 秒 10 次。</div>
+</section>
+
+<!-- 9 檢核 -->
+<section id="s9">
+  <h2>我的投籃自我檢核表</h2>
+  <div class="card check" id="chk" data-key="bb_check" data-name="射手">
+    <label><input type="checkbox">雙腳與肩同寬、膝蓋微彎（穩）</label>
+    <label><input type="checkbox">用手指與指腹握球，掌心有空隙</label>
+    <label><input type="checkbox">輔助手在側邊，只扶不推</label>
+    <label><input type="checkbox">眼睛看著籃框前緣（看）</label>
+    <label><input type="checkbox">手肘在球正下方、成 L 型（肘）</label>
+    <label><input type="checkbox">力量從腳往上，蹲下再伸直</label>
+    <label><input type="checkbox">手腕下壓、手指朝籃框，停 2 秒（送）</label>
+    <label><input type="checkbox">球有向後旋轉、走高弧線</label>
+    <div class="bar"><i></i></div>
+    <div class="lv" style="text-align:center;font-weight:bold"></div>
+  </div>
+
+  <h2>我的上籃自我檢核表</h2>
+  <div class="card check" id="chk2" data-key="bb_check_lay" data-name="上籃手">
+    <label><input type="checkbox">運球時抬頭，眼睛看瞄準點</label>
+    <label><input type="checkbox">收球後雙手把球護在胸口以上</label>
+    <label><input type="checkbox">第一步大步（右手上籃→右腳）</label>
+    <label><input type="checkbox">第二步小步踩穩，往上跳不往前衝</label>
+    <label><input type="checkbox">起跳腳和放球手是相反邊（不同手同腳）</label>
+    <label><input type="checkbox">另一腳的膝蓋抬到腰的高度</label>
+    <label><input type="checkbox">在最高點輕輕放球，打小方框上角</label>
+    <label><input type="checkbox">收球後沒有走步（最多兩步）</label>
+    <label><input type="checkbox">雙腳落地、膝蓋彎曲緩衝</label>
+    <div class="bar"><i></i></div>
+    <div class="lv" style="text-align:center;font-weight:bold"></div>
+  </div>
+
+  <h2>📋 教練技能評量表（期初／期末各評一次）</h2>
+  <div class="card">
+    <table>
+      <tr><th>項目</th><th>⭐ 1 待加強</th><th>⭐⭐ 2 基本</th><th>⭐⭐⭐ 3 熟練</th></tr>
+      <tr><td>握球</td><td>掌心貼球、兩手推</td><td>指腹握球，偶爾輔助手推球</td><td>指腹握球、掌心空，輔助手只扶不推</td></tr>
+      <tr><td>投籃姿勢</td><td>手肘外翻、球從胸前推出</td><td>大致 L 型，偶爾外翻</td><td>L 型、手肘對籃框、一直線</td></tr>
+      <tr><td>下肢發力</td><td>腳不動、只用手</td><td>有蹲伸，但和手不連貫</td><td>蹲伸與出手連貫流暢</td></tr>
+      <tr><td>收手動作</td><td>出手後立刻放下</td><td>有壓腕，停不到 2 秒</td><td>鵝頸手、停 2 秒、球有後旋</td></tr>
+      <tr><td>投籃命中（2～3 公尺，10 投）</td><td>0～3 中</td><td>4～6 中</td><td>7 中以上</td></tr>
+      <tr><td>上籃步伐</td><td>同手同腳或走步</td><td>步伐正確但速度慢、需停頓</td><td>運球中流暢完成兩步上籃</td></tr>
+      <tr><td>上籃擦板（右側，10 投）</td><td>0～3 中</td><td>4～6 中</td><td>7 中以上</td></tr>
+      <tr><td>學習態度</td><td>需提醒才練習</td><td>能依指示練習</td><td>主動練習、會互相提醒與鼓勵</td></tr>
+    </table>
+    <p style="font-size:.9rem;color:#868e96">總分 8～24 分。建議看「進步了幾分」而不是和別人比較，讓每個小朋友都看到自己的成長。</p>
+  </div>
+
+  <h2>投籃／上籃命中紀錄</h2>
+  <div class="card">
+    <div class="score">
+      日期 <input type="date" id="d" style="width:150px">
+      位置 <select id="p" style="padding:6px;font-size:1rem"><option>籃下1公尺</option><option>左底角</option><option>左45度</option><option>正面</option><option>右45度</option><option>右底角</option><option>罰球線</option><option>右側上籃</option><option>左側上籃</option></select>
+      投 <input type="number" id="a" min="1" value="10">
+      進 <input type="number" id="m" min="0" value="0">
+      <button class="act" onclick="addRec()">記錄</button>
+      <button class="act sec" onclick="clearRec()">清除全部</button>
+    </div>
+    <table id="rec"><tr><th>日期</th><th>位置</th><th>投 / 進</th><th>命中率</th></tr></table>
+    <p style="font-size:.9rem;color:#868e96">紀錄會存在這台電腦的瀏覽器中，下次打開還看得到。</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+// 安全的 localStorage（某些預覽環境不允許存取）
+const store=(()=>{try{const t='__t';localStorage.setItem(t,t);localStorage.removeItem(t);return localStorage;}catch(e){const m={};return{getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>{delete m[k]}};}})();
+// 分頁
+const nav=document.getElementById('nav');
+nav.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  nav.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('show',s.id===b.dataset.s));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+// 錯誤卡翻開
+document.querySelectorAll('.flip').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+
+// 檢核表（通用）
+document.querySelectorAll('.check').forEach(box=>{
+  const key=box.dataset.key, name=box.dataset.name, bs=[...box.querySelectorAll('input')];
+  const saved=JSON.parse(store.getItem(key)||'[]');
+  const upd=()=>{
+    const v=bs.map(b=>b.checked); store.setItem(key,JSON.stringify(v));
+    const n=v.filter(Boolean).length, all=bs.length;
+    box.querySelector('.bar i').style.width=(n/all*100)+'%';
+    box.querySelector('.lv').textContent=n===all?`🏆 神${name}！全部做到了！`:n>=all-2?`⭐ 進階${name}，再加油一點點！`:n>=3?`👍 見習${name}，繼續練習！`:`🌱 新手${name}，從基本動作開始！`;
+  };
+  bs.forEach((b,i)=>{b.checked=!!saved[i];b.onchange=upd;});
+  upd();
+});
+
+// 紀錄
+const RK='bb_rec';
+function loadRec(){return JSON.parse(store.getItem(RK)||'[]');}
+function drawRec(){
+  const t=document.getElementById('rec');
+  t.querySelectorAll('tr:not(:first-child)').forEach(r=>r.remove());
+  loadRec().forEach(r=>{
+    const tr=document.createElement('tr');
+    const pct=Math.round(r.m/r.a*100);
+    [r.d,r.p,r.a+' / '+r.m,pct+'%'].forEach(x=>{const td=document.createElement('td');td.textContent=x;tr.appendChild(td);});
+    t.appendChild(tr);
+  });
+}
+function addRec(){
+  const a=+document.getElementById('a').value, m=+document.getElementById('m').value;
+  if(!a||m<0||m>a){alert('請確認投球數與進球數（進球不可大於投球）');return;}
+  const d=document.getElementById('d').value||new Date().toISOString().slice(0,10);
+  const r=loadRec(); r.push({d,p:document.getElementById('p').value,a,m});
+  store.setItem(RK,JSON.stringify(r)); drawRec();
+}
+function clearRec(){ if(confirm('確定清除所有紀錄？')){store.removeItem(RK);drawRec();} }
+drawRec();
+
+// 計時器
+let cur0=60, left=60, tid=null;
+function show(){const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');document.getElementById('tm').textContent=m+':'+s;}
+function setT(s){clearInterval(tid);tid=null;cur0=left=s;document.getElementById('tbtn').textContent='開始';show();}
+function toggleT(){
+  const b=document.getElementById('tbtn');
+  if(tid){clearInterval(tid);tid=null;b.textContent='繼續';return;}
+  if(left<=0) left=cur0;
+  b.textContent='暫停';
+  tid=setInterval(()=>{left--;show();if(left<=0){clearInterval(tid);tid=null;b.textContent='開始';document.getElementById('tm').textContent='⏰ 時間到！';}},1000);
+}
+show();
+
+// ===== 分格人物繪圖 =====
+const GY=365, BR=17;
+const LEN={thigh:62,shin:60,torso:82,ua:44,fa:40};
+const C={skin:'#e8b88a',skinD:'#c98e5e',line:'#5a3a22',jersey:'#e8590c',jerseyD:'#b8440a',shorts:'#1c2b4a',shortsD:'#0f1a30',shoe:'#ffffff',hair:'#2b2118'};
+const pt=(x,y)=>({x,y});
+const dirA=a=>{const r=a*Math.PI/180;return pt(Math.sin(r),-Math.cos(r));};
+const mv=(p,a,l)=>{const d=dirA(a);return pt(p.x+d.x*l,p.y+d.y*l);};
+const off=(p,dx,dy)=>pt(p.x+dx,p.y+dy);
+function ik(s,t,l1,l2,bend){
+  const dx=t.x-s.x,dy=t.y-s.y;let d=Math.hypot(dx,dy);const dd=Math.min(d,l1+l2-0.5);
+  const a=Math.atan2(dy,dx),c=(l1*l1+dd*dd-l2*l2)/(2*l1*dd),b=Math.acos(Math.max(-1,Math.min(1,c)));
+  const e=pt(s.x+Math.cos(a+bend*b)*l1,s.y+Math.sin(a+bend*b)*l1);
+  const ex=t.x-e.x,ey=t.y-e.y,el=Math.hypot(ex,ey)||1;
+  return [e,pt(e.x+ex/el*l2,e.y+ey/el*l2)];
+}
+const ln=(a,b,w,col,extra='')=>`<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" ${extra}/>`;
+function limb(a,b,w,col,outline){return ln(a,b,w+3,outline)+ln(a,b,w,col);}
+function leg(ankle,shinA,thighA,dark){
+  const knee=mv(ankle,shinA,LEN.shin), hip=mv(knee,thighA,LEN.thigh);
+  const sk=dark?C.skinD:C.skin, sh=dark?C.shortsD:C.shorts;
+  // 腳掌：腳尖貼地
+  const h=GY-4-ankle.y, toe=pt(ankle.x+Math.sqrt(Math.max(0,24*24-h*h)),GY-4);
+  let s='';
+  s+=limb(ankle,toe,11,dark?'#dee2e6':C.shoe,'#495057');
+  s+=limb(knee,ankle,13,sk,C.line);
+  s+=limb(hip,knee,19,sk,C.line);
+  const mid=pt(hip.x+(knee.x-hip.x)*.55,hip.y+(knee.y-hip.y)*.55);
+  s+=limb(hip,mid,25,sh,'#000');
+  // 襪子
+  s+=ln(off(ankle,0,-2),mv(ankle,shinA,12),13,'#fff');
+  return {s,hip,knee};
+}
+function arm(sh,wrist,handA,dark,bend=1){
+  const [el,wr]=ik(sh,wrist,LEN.ua,LEN.fa,bend);
+  const hand=mv(wr,handA,15), sk=dark?C.skinD:C.skin;
+  return {s:limb(sh,el,11,sk,C.line)+limb(el,wr,10,sk,C.line)+limb(wr,hand,9,sk,C.line),el,wr,hand};
+}
+function ball(c,rot=0,ghost=false){
+  const op=ghost?'opacity="0.35"':'';
+  return `<g transform="translate(${c.x.toFixed(1)},${c.y.toFixed(1)}) rotate(${rot})" ${op}>
+    <circle r="${BR}" fill="#f08c00" stroke="#7a3d00" stroke-width="2"/>
+    <circle r="${BR}" fill="url(#shine)"/>
+    <path d="M-${BR} 0H${BR}M0 -${BR}V${BR}" stroke="#5c2e00" stroke-width="1.6"/>
+    <path d="M-11 -13Q-3 0 -11 13M11 -13Q3 0 11 13" stroke="#5c2e00" stroke-width="1.6" fill="none"/></g>`;
+}
+function hoop(){
+  return `<rect x="262" y="40" width="7" height="84" fill="#adb5bd" stroke="#495057"/>
+  <rect x="262" y="70" width="7" height="26" fill="none" stroke="#c92a2a" stroke-width="1.5"/>
+  <line x1="262" y1="104" x2="250" y2="104" stroke="#495057" stroke-width="4"/>
+  <ellipse cx="231" cy="104" rx="20" ry="4" fill="none" stroke="#c92a2a" stroke-width="3.5"/>
+  <path d="M212 105 L218 128 M222 106 L225 130 M231 108 L231 131 M240 106 L237 130 M250 105 L244 128 M216 118 H246" stroke="#ced4da" stroke-width="1.3" fill="none"/>`;
+}
+function arrow(x1,y1,x2,y2,col='#2b8a3e'){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="3.5" marker-end="url(#ah_${col.slice(1)})"/>`;
+}
+function label(x,y,t,col='#2b8a3e',anchor='start'){
+  return `<text x="${x}" y="${y}" font-size="14" font-weight="bold" fill="${col}" text-anchor="${anchor}" paint-order="stroke" stroke="#fff" stroke-width="4">${t}</text>`;
+}
+function angleMark(c,a1,a2,r,txt,col='#1971c2'){
+  // a1,a2 用 dirA 的角度系統
+  const p1=mv(c,a1,r),p2=mv(c,a2,r),large=Math.abs(a2-a1)>180?1:0,sw=a2>a1?1:0;
+  const m=mv(c,(a1+a2)/2,r+14);
+  return `<path d="M${p1.x.toFixed(1)} ${p1.y.toFixed(1)} A${r} ${r} 0 ${large} ${sw} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}" fill="none" stroke="${col}" stroke-width="2.5"/>`+label(m.x,m.y+5,txt,col,'middle');
+}
+
+/* 每一格的姿勢：
+   lift 腳跟離地高度、jump 全身離地、shin/thigh 小腿/大腿角度（0=垂直）、torso 上身前傾角
+   ball / wrist / guide 以「肩膀」為原點的相對座標；handA 手掌方向角 */
+const FRAMES=[
+ {t:'準備',d:'雙腳與肩同寬、膝微彎；球在胸前，眼睛看籃框。',cue:'<b>穩</b>：站穩、對準籃框',
+  shin:8,thigh:-8,torso:4,lift:0,jump:0, ball:[30,22], wrist:[22,40],handA:20, guide:[24,22],gHand:40, extra:'eyes'},
+ {t:'下蹲蓄力',d:'膝蓋彎曲往下，像壓下的彈簧；重心在前腳掌。',cue:'<b>蹲</b>：膝蓋彎、準備發力',
+  shin:30,thigh:-32,torso:14,lift:0,jump:0, ball:[30,24], wrist:[22,42],handA:20, guide:[24,24],gHand:40, extra:'knee'},
+ {t:'舉球到額前',d:'球舉到額頭前上方；手肘在球正下方成 L 型，手腕後折托球。',cue:'<b>肘</b>：L 型、手肘對籃框',
+  shin:28,thigh:-30,torso:8,lift:0,jump:0, ball:[34,-80], wrist:[30,-58],handA:-75, guide:[26,-76],gHand:-10, extra:'L'},
+ {t:'蹬地伸膝',d:'腳往地板踩、膝蓋伸直，力量由下往上傳；球跟著上升。',cue:'<b>蹬</b>：力量從腳開始',
+  shin:10,thigh:-6,torso:4,lift:6,jump:0, ball:[36,-90], wrist:[32,-68],handA:-60, guide:[28,-86],gHand:-10, extra:'push'},
+ {t:'手臂往前上推',d:'手臂往「前上方」伸直，輔助手離開球，只有投籃手送球。',cue:'<b>推</b>：往天花板方向伸',
+  shin:2,thigh:0,torso:2,lift:14,jump:0, ball:[44,-96], wrist:[30,-78],handA:20, guide:[10,-58],gHand:10, extra:'release'},
+ {t:'壓腕撥球',d:'手腕往下壓，食指、中指最後撥球，球向後旋轉飛出。',cue:'<b>送</b>：壓手腕、手指撥',
+  shin:0,thigh:0,torso:2,lift:16,jump:4, ball:null, fly:[150,30], wrist:[30,-78],handA:75, guide:[10,-58],gHand:10, extra:'snap'},
+ {t:'停住 2 秒',d:'手停在空中像「鵝頸」，眼睛看球進框；落地在原處。',cue:'<b>停</b>：手不放下，數 1、2',
+  shin:6,thigh:-4,torso:3,lift:0,jump:0, ball:null, fly:[226,88], wrist:[30,-78],handA:118, guide:[8,-52],gHand:10, extra:'hold'},
+];
+
+function drawFrame(f,i){
+  const ax=88, ankleY=GY-10-f.lift-f.jump;
+  const far=leg(pt(ax-12,ankleY),f.shin-2,f.thigh+2,true);
+  const near=leg(pt(ax,ankleY),f.shin,f.thigh,false);
+  const hip=near.hip, sh=mv(hip,f.torso,LEN.torso);
+  const neck=mv(sh,f.torso,6), head=mv(sh,f.torso,26);
+  const R=(v)=>pt(sh.x+v[0],sh.y+v[1]);
+  const gArm=arm(off(sh,-4,2),R(f.guide),f.gHand,true);
+  const sArm=arm(sh,R(f.wrist),f.handA,false);
+  // 身體（球衣）
+  const n=dirA(f.torso+90);
+  const tp=[off(sh,n.x*16,n.y*16),off(sh,-n.x*15,-n.y*15),off(hip,-n.x*14,-n.y*14),off(hip,n.x*15,n.y*15)];
+  const torso=`<path d="M${tp.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L')} Z" fill="${C.jersey}" stroke="${C.jerseyD}" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M${off(sh,-n.x*6,-n.y*6).x} ${off(sh,-n.x*6,-n.y*6).y} Q${mv(sh,f.torso+180,10).x} ${mv(sh,f.torso+180,10).y} ${off(sh,n.x*6,n.y*6).x} ${off(sh,n.x*6,n.y*6).y}" fill="none" stroke="#fff" stroke-width="2.5"/>
+    <text x="${mv(sh,f.torso+180,42).x}" y="${mv(sh,f.torso+180,42).y+6}" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(${f.torso} ${mv(sh,f.torso+180,42).x} ${mv(sh,f.torso+180,42).y})">5</text>`;
+  const shorts=limb(off(hip,-n.x*12,-n.y*12),off(hip,n.x*12,n.y*12),14,C.shorts,'#000');
+  // 頭（側臉朝右）
+  const hd=`${limb(neck,mv(neck,f.torso,10),10,C.skin,C.line)}
+    <circle cx="${head.x}" cy="${head.y}" r="17" fill="${C.skin}" stroke="${C.line}" stroke-width="2"/>
+    <path d="M${head.x-17} ${head.y+2} Q${head.x-16} ${head.y-20} ${head.x+3} ${head.y-18} Q${head.x+15} ${head.y-16} ${head.x+16} ${head.y-6} L${head.x+4} ${head.y-9} Q${head.x-6} ${head.y-6} ${head.x-10} ${head.y+6} Z" fill="${C.hair}"/>
+    <circle cx="${head.x+9}" cy="${head.y-2}" r="2.2" fill="#222"/>
+    <path d="M${head.x+16} ${head.y+1} l4 4 l-4 1" fill="${C.skin}" stroke="${C.line}" stroke-width="1.5"/>
+    <path d="M${head.x+8} ${head.y+9} q4 2 7 -1" stroke="${C.line}" stroke-width="1.5" fill="none"/>
+    <ellipse cx="${head.x-3}" cy="${head.y+2}" rx="3" ry="4.5" fill="${C.skinD}"/>`;
+  // 球
+  let bl='', fx='';
+  const eye=pt(head.x+9,head.y-2);
+  if(f.ball){ bl=ball(R(f.ball),i*25); }
+  if(f.fly){
+    const s0=R([44,-96]), end=pt(f.fly[0],f.fly[1]);
+    fx+=`<path d="M${s0.x} ${s0.y} Q${(s0.x+231)/2} ${-40} 231 98" fill="none" stroke="#1c2b4a" stroke-width="2" stroke-dasharray="6 6"/>`;
+    fx+=ball(s0,0,true);
+    bl=ball(end,-60*i);
+    fx+=`<path d="M${end.x+22} ${end.y-6} a24 24 0 0 0 -30 -18" fill="none" stroke="#2b8a3e" stroke-width="2.5" marker-end="url(#ah_2b8a3e)"/>`+label(end.x+8,end.y-32,'後旋','#2b8a3e','middle');
+  }
+  // 重點標示
+  const ex=f.extra;
+  if(ex==='eyes'||ex==='hold'){fx+=`<line x1="${eye.x+4}" y1="${eye.y}" x2="214" y2="102" stroke="#1971c2" stroke-width="2" stroke-dasharray="3 5"/>`+label(150,ex==='hold'?190:150,'眼睛看籃框','#1971c2');}
+  if(ex==='knee'){fx+=angleMark(near.knee,f.shin+180,f.thigh,18,'膝彎')+arrow(30,hip.y-30,30,hip.y+20)+label(8,hip.y-38,'往下蹲');}
+  if(ex==='L'||ex==='stance'){fx+=angleMark(sArm.el,sArm.el?Math.atan2(sh.x-sArm.el.x,-(sh.y-sArm.el.y))*180/Math.PI:0,Math.atan2(sArm.wr.x-sArm.el.x,-(sArm.wr.y-sArm.el.y))*180/Math.PI,14,'')+label(sArm.el.x+14,sArm.el.y+8,'L 型 90°','#1971c2');
+     fx+=`<line x1="${sArm.el.x}" y1="${sArm.el.y+20}" x2="${sArm.el.x}" y2="${R(f.ball).y-BR-8}" stroke="#c92a2a" stroke-width="1.8" stroke-dasharray="4 4"/>`+label(sArm.el.x+14,sArm.el.y+30,'手肘在球正下方','#c92a2a');}
+  if(ex==='stance'){const b0=R(f.ball);
+    fx+=`<path d="M${b0.x+10} ${b0.y-12} Q205 -25 231 98" fill="none" stroke="#1c2b4a" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ah_1971c2)"/>`
+      +label(150,28,'像彩虹一樣的弧線','#1c2b4a')+label(231,148,'籃框','#c92a2a','middle')
+      +label(near.knee.x+22,near.knee.y+6,'膝蓋微彎','#2b8a3e')
+      +label(ax+30,GY-14,'腳尖對籃框','#2b8a3e')+label(10,70,'雙腳與肩同寬','#2b8a3e')
+      +label(10,90,'重心在前腳掌','#2b8a3e');}
+  if(ex==='push'){fx+=arrow(40,GY-6,40,GY-70)+label(8,GY-78,'蹬地')+arrow(150,near.knee.y+20,150,near.knee.y-40)+label(128,near.knee.y+38,'力量往上');}
+  if(ex==='release'){fx+=arrow(sArm.wr.x+14,sArm.wr.y+24,sArm.wr.x+40,sArm.wr.y-20)+label(sArm.wr.x+20,sArm.wr.y+44,'往前上方伸')+label(gArm.wr.x-70,gArm.wr.y+24,'輔助手離開','#868e96');}
+  if(ex==='snap'){fx+=`<path d="M${sArm.wr.x+6} ${sArm.wr.y-24} a20 20 0 0 1 18 22" fill="none" stroke="#c92a2a" stroke-width="3" marker-end="url(#ah_c92a2a)"/>`+label(sArm.wr.x+30,sArm.wr.y+4,'壓腕','#c92a2a');}
+  if(ex==='hold'){fx+=label(sArm.hand.x+10,sArm.hand.y+26,'鵝頸手','#c92a2a');}
+  const defs=`<defs><radialGradient id="shine" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+    ${['2b8a3e','c92a2a','1971c2'].map(c=>`<marker id="ah_${c}" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#${c}"/></marker>`).join('')}
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c48f"/><stop offset="1" stop-color="#d4a66a"/></linearGradient></defs>`;
+  const shadowW=f.jump||f.lift>10?26:34;
+  return `<svg viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg">${defs}
+    <rect width="280" height="380" fill="#f4f7fb"/><rect y="${GY}" width="280" height="${380-GY}" fill="url(#floor)"/>
+    <line x1="0" y1="${GY}" x2="280" y2="${GY}" stroke="#b07d3e" stroke-width="2"/>
+    ${hoop()}
+    <ellipse cx="${ax+4}" cy="${GY+3}" rx="${shadowW}" ry="4" fill="#000" opacity=".15"/>
+    ${far.s}${gArm.s}${torso}${shorts}${near.s}${hd}${bl}${sArm.s}${fx}
+    ${f.noNum?'':`<text x="10" y="26" font-size="20" font-weight="bold" fill="#e8590c">${i+1}</text>`}</svg>`;
+}
+
+// ===== 上籃人物（腳用 IK，可抬膝、騰空）=====
+function headSVG(sh,torsoA){
+  const neck=mv(sh,torsoA,6), head=mv(sh,torsoA,26);
+  return {head,s:`${limb(neck,mv(neck,torsoA,10),10,C.skin,C.line)}
+    <circle cx="${head.x}" cy="${head.y}" r="17" fill="${C.skin}" stroke="${C.line}" stroke-width="2"/>
+    <path d="M${head.x-17} ${head.y+2} Q${head.x-16} ${head.y-20} ${head.x+3} ${head.y-18} Q${head.x+15} ${head.y-16} ${head.x+16} ${head.y-6} L${head.x+4} ${head.y-9} Q${head.x-6} ${head.y-6} ${head.x-10} ${head.y+6} Z" fill="${C.hair}"/>
+    <circle cx="${head.x+9}" cy="${head.y-2}" r="2.2" fill="#222"/>
+    <path d="M${head.x+16} ${head.y+1} l4 4 l-4 1" fill="${C.skin}" stroke="${C.line}" stroke-width="1.5"/>
+    <path d="M${head.x+8} ${head.y+9} q4 2 7 -1" stroke="${C.line}" stroke-width="1.5" fill="none"/>
+    <ellipse cx="${head.x-3}" cy="${head.y+2}" rx="3" ry="4.5" fill="${C.skinD}"/>`};
+}
+function legIK(hip,ankle,footA,dark){
+  const [knee,an]=ik(hip,ankle,LEN.thigh,LEN.shin,-1);
+  const toe=mv(an,footA,24), sk=dark?C.skinD:C.skin, sh=dark?C.shortsD:C.shorts;
+  const mid=pt(hip.x+(knee.x-hip.x)*.55,hip.y+(knee.y-hip.y)*.55);
+  const sockDir=Math.atan2(knee.x-an.x,-(knee.y-an.y))*180/Math.PI;
+  return {knee,an,s:limb(an,toe,11,dark?'#dee2e6':C.shoe,'#495057')+limb(knee,an,13,sk,C.line)+limb(hip,knee,19,sk,C.line)+limb(hip,mid,25,sh,'#000')+ln(an,mv(an,sockDir,12),13,'#fff')};
+}
+function torsoSVG(sh,hip,a){
+  const n=dirA(a+90);
+  const tp=[off(sh,n.x*16,n.y*16),off(sh,-n.x*15,-n.y*15),off(hip,-n.x*14,-n.y*14),off(hip,n.x*15,n.y*15)];
+  const c=mv(sh,a+180,42);
+  return `<path d="M${tp.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join(' L')} Z" fill="${C.jersey}" stroke="${C.jerseyD}" stroke-width="2.5" stroke-linejoin="round"/>
+   <text x="${c.x}" y="${c.y+6}" font-size="20" font-weight="bold" fill="#fff" text-anchor="middle" transform="rotate(${a} ${c.x} ${c.y})">5</text>`+
+   limb(off(hip,-n.x*12,-n.y*12),off(hip,n.x*12,n.y*12),14,C.shorts,'#000');
+}
+const LAY=[
+ {t:'運球切入',d:'從右側 45 度用右手運球前進，眼睛看籃板瞄準點，不看球。',cue:'<b>看</b>：抬頭看瞄準點',
+  hip:[62,238],torso:12, nA:[96,352],nF:95, fA:[36,345],fF:120, nW:[104,250],nH:160, fW:[70,232],fH:120, ball:[106,300], marks:[], ex:'dribble'},
+ {t:'① 右腳大步收球',d:'右腳往前跨一大步，同時雙手把球抓起、收到胸前。',cue:'<b>一大</b>：右腳大步、雙手收球',
+  hip:[112,236],torso:8, nA:[150,352],nF:80, fA:[78,343],fF:120, nW:[132,206],nH:40, fW:[150,186],fH:10, ball:[146,192], marks:[1], ex:'step1'},
+ {t:'② 左腳小步踩穩',d:'左腳小步踩下、像踩煞車，把往前衝的力量轉成往上；球舉到胸口以上保護。',cue:'<b>二小</b>：左腳小步、準備起跳',
+  hip:[156,248],torso:4, nA:[132,328],nF:130, fA:[172,352],fF:90, nW:[174,176],nH:30, fW:[190,158],fH:0, ball:[186,166], marks:[1,2], ex:'step2'},
+ {t:'起跳抬膝',d:'左腳用力往上跳，右膝往上抬到腰的高度（像拉電梯），右手把球往上舉。',cue:'<b>三起跳</b>：左腳跳、右膝抬',
+  hip:[168,212],torso:0, nA:[214,266],nF:150, fA:[162,330],fF:150, nW:[194,84],nH:-40, fW:[192,96],fH:0, ball:[202,66], marks:[1,2], ex:'jump'},
+ {t:'最高點放球擦板',d:'手臂伸直，在最高點用手腕和手指輕輕把球放到籃板小方框的上角。',cue:'<b>手送高</b>：輕放、打方框上角',
+  hip:[172,200],torso:0, nA:[214,258],nF:150, fA:[164,318],fF:155, nW:[224,58],nH:50, fW:[190,104],fH:0, ball:[244,64], marks:[1,2], ex:'release'},
+ {t:'雙腳落地緩衝',d:'球碰板進籃；雙腳同時落地、膝蓋彎曲緩衝，保護膝蓋和腳踝。',cue:'<b>穩</b>：雙腳落地、膝蓋彎',
+  hip:[150,262],torso:14, nA:[168,354],nF:90, fA:[142,354],fF:90, nW:[182,216],nH:70, fW:[170,224],fH:70, ball:[231,150], marks:[1,2], ex:'land'},
+];
+function drawLay(f,i){
+  const A=a=>pt(a[0],a[1]);
+  const hip=A(f.hip), sh=mv(hip,f.torso,LEN.torso);
+  const far=legIK(hip,A(f.fA),f.fF,true), near=legIK(hip,A(f.nA),f.nF,false);
+  const gArm=arm(off(sh,-4,2),A(f.fW),f.fH,true), sArm=arm(sh,A(f.nW),f.nH,false);
+  const hd=headSVG(sh,f.torso), eye=pt(hd.head.x+9,hd.head.y-2);
+  let fx='', bl=ball(A(f.ball),i*40);
+  // 腳印
+  const steps={1:[150,'①'],2:[172,'②']};
+  const mk=f.marks.map(k=>`<ellipse cx="${steps[k][0]+8}" cy="${GY+7}" rx="13" ry="4" fill="${k===1?'#1971c2':'#2b8a3e'}" opacity=".55"/><text x="${steps[k][0]+8}" y="${GY+13}" font-size="11" text-anchor="middle" fill="#fff" font-weight="bold">${steps[k][1]}</text>`).join('');
+  const aim=pt(259,70);
+  if(f.ex!=='land') fx+=`<line x1="${eye.x+4}" y1="${eye.y}" x2="${aim.x-4}" y2="${aim.y}" stroke="#1971c2" stroke-width="1.8" stroke-dasharray="3 5"/>`;
+  if(f.ex==='dribble'){fx+=`<path d="M${f.ball[0]+22} ${f.ball[1]-12} v14 M${f.ball[0]+28} ${f.ball[1]-4} v14" stroke="#868e96" stroke-width="2"/>`+label(118,150,'眼睛看瞄準點','#1971c2')+label(f.ball[0]+24,f.ball[1]+30,'手指運球','#2b8a3e');}
+  if(f.ex==='step1'){fx+=arrow(100,GY-30,150,GY-30,'#1971c2')+label(70,GY-40,'右腳跨大步','#1971c2')+label(160,212,'雙手收球','#2b8a3e');}
+  if(f.ex==='step2'){fx+=label(176,GY-24,'左腳小步踩煞車','#2b8a3e','middle')+label(30,150,'球在胸口以上','#c92a2a');}
+  if(f.ex==='jump'){fx+=arrow(near.knee.x+16,near.knee.y+30,near.knee.x+16,near.knee.y-10,'#c92a2a')+label(near.knee.x+16,near.knee.y-18,'右膝上抬','#c92a2a','middle')+arrow(150,GY-10,150,GY-60)+label(102,GY-66,'左腳用力跳');}
+  if(f.ex==='release'){fx+=`<circle cx="${aim.x}" cy="${aim.y}" r="6" fill="#2b8a3e"/><path d="M246 92 Q244 100 234 104" fill="none" stroke="#2b8a3e" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#ah_2b8a3e)"/>`+label(150,40,'打小方框上角','#2b8a3e')+label(14,170,'手臂伸直','#c92a2a')+label(14,188,'手腕輕送','#c92a2a');}
+  if(f.ex==='land'){fx+=label(100,GY-80,'雙腳落地','#2b8a3e')+label(100,GY-62,'膝蓋彎曲','#2b8a3e')+label(231,190,'進球！','#e8590c','middle');}
+  const defs=`<defs><radialGradient id="shine" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient>
+    ${['2b8a3e','c92a2a','1971c2'].map(c=>`<marker id="ah_${c}" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#${c}"/></marker>`).join('')}
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c48f"/><stop offset="1" stop-color="#d4a66a"/></linearGradient></defs>`;
+  const airborne=Math.max(f.nA[1],f.fA[1])<345;
+  const ballFirst=f.ex==='land';
+  return `<svg viewBox="0 0 280 380" xmlns="http://www.w3.org/2000/svg">${defs}
+    <rect width="280" height="380" fill="#f4f7fb"/><rect y="${GY}" width="280" height="${380-GY}" fill="url(#floor)"/>
+    <line x1="0" y1="${GY}" x2="280" y2="${GY}" stroke="#b07d3e" stroke-width="2"/>${mk}
+    ${hoop()}
+    <ellipse cx="${hip.x}" cy="${GY+3}" rx="${airborne?22:34}" ry="4" fill="#000" opacity="${airborne?.1:.15}"/>
+    ${ballFirst?bl:''}${far.s}${gArm.s}${torsoSVG(sh,hip,f.torso)}${near.s}${hd.s}${ballFirst?'':bl}${sArm.s}${fx}
+    <text x="10" y="26" font-size="20" font-weight="bold" fill="#e8590c">${i+1}</text></svg>`;
+}
+
+// ===== 通用播放器 =====
+function makePlayer(o){
+  const fr=document.getElementById(o.frames), dotsEl=document.getElementById(o.dots);
+  let fi=0, ptid=null;
+  o.list.forEach((f,i)=>{
+    const d=document.createElement('div');d.className='frame';
+    d.innerHTML=`<div class="fsvg">${o.draw(f,i)}</div><div class="ft"><b>${i+1}</b>${f.t}</div><div class="fd">${f.d}</div>`;
+    d.onclick=()=>{stop();set(i);document.getElementById(o.big).scrollIntoView({behavior:'smooth',block:'center'});};
+    fr.appendChild(d);
+    const s=document.createElement('span');s.onclick=()=>{stop();set(i);};dotsEl.appendChild(s);
+  });
+  // 每格 SVG 內的 id 改成唯一，避免漸層/箭頭互相衝突
+  fr.querySelectorAll('svg').forEach((s,k)=>{
+    s.innerHTML=s.innerHTML.replace(/id="(\w+)"/g,`id="$1_${o.frames}${k}"`).replace(/url\(#(\w+)\)/g,`url(#$1_${o.frames}${k})`);
+  });
+  function set(i){
+    fi=(i+o.list.length)%o.list.length;const f=o.list[fi];
+    const big=document.getElementById(o.big);
+    big.innerHTML=o.draw(f,fi);
+    const s=big.querySelector('svg');
+    s.innerHTML=s.innerHTML.replace(/id="(\w+)"/g,`id="$1_${o.big}"`).replace(/url\(#(\w+)\)/g,`url(#$1_${o.big})`);
+    document.getElementById(o.cap).innerHTML=`<b>第 ${fi+1} 格｜${f.t}</b>　${f.cue}<br>${f.d}`;
+    [...dotsEl.children].forEach((s,k)=>s.classList.toggle('on',k===fi));
+  }
+  function stop(){clearTimeout(ptid);ptid=null;document.getElementById(o.btn).textContent='▶ 連續播放';}
+  function toggle(){
+    if(ptid){stop();return;}
+    document.getElementById(o.btn).textContent='⏸ 暫停';
+    const sp=()=>+document.getElementById(o.spd).value;
+    const step=()=>{set(fi+1);ptid=setTimeout(step,sp()*(fi===o.list.length-1?2:1));};
+    ptid=setTimeout(step,sp());
+  }
+  set(0);
+  return {go:d=>{stop();set(fi+d);},toggle};
+}
+const P_shoot=makePlayer({list:FRAMES,draw:drawFrame,frames:'frames',dots:'dots',big:'bigFrame',cap:'bigCap',btn:'playBtn',spd:'spd'});
+(()=>{const el=document.getElementById('stanceFig');
+  el.innerHTML=drawFrame({...FRAMES[2],extra:'stance',noNum:true},2);
+  const sv=el.querySelector('svg');sv.innerHTML=sv.innerHTML.replace(/id="(\w+)"/g,'id="$1_st"').replace(/url\(#(\w+)\)/g,'url(#$1_st)');})();
+const P_lay=makePlayer({list:LAY,draw:drawLay,frames:'framesL',dots:'dotsL',big:'bigFrameL',cap:'bigCapL',btn:'playBtnL',spd:'spdL'});
+// ===== 手部特寫繪圖 =====
+const SK='#eebf94', SKD='#c98e5e', SKL='#f6d3b0', HL='#6b4226';
+function svgDefs(extra=''){return `<defs><radialGradient id="shine" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></radialGradient>
+ <pattern id="pebble" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#5c2e00" opacity=".18"/></pattern>
+ <radialGradient id="skinG" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="${SKL}"/><stop offset="1" stop-color="${SK}"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ ${['2b8a3e','c92a2a','1971c2','e8590c'].map(c=>`<marker id="ah_${c}" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#${c}"/></marker>`).join('')}${extra}</defs>`;}
+function bigBall(cx,cy,r,rot=0,op=1){
+  const k=r/100;
+  return `<g transform="translate(${cx},${cy}) rotate(${rot})" opacity="${op}">
+   <circle r="${r}" fill="#ef7d1a" stroke="#6b3200" stroke-width="${Math.max(1.5,2.5*k)}"/><circle r="${r}" fill="url(#pebble)"/>
+   <g stroke="#3d1d00" stroke-width="${Math.max(1.6,3.2*k)}" fill="none" stroke-linecap="round">
+    <path d="M${-r} 0 Q0 ${r*.12} ${r} 0"/><path d="M0 ${-r} Q${r*.08} 0 0 ${r}"/>
+    <path d="M${-r*.72} ${-r*.69} Q${-r*.22} 0 ${-r*.72} ${r*.69}"/><path d="M${r*.72} ${-r*.69} Q${r*.22} 0 ${r*.72} ${r*.69}"/></g>
+   <circle r="${r}" fill="url(#shine)"/></g>`;
+}
+// 一根手指：多節、兩段式描邊、指甲、關節紋
+function finger(pts,w,opt={}){
+  const o=pts.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' ');
+  const out=`<polyline points="${o}" fill="none" stroke="${HL}" stroke-width="${w+4}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  let fill=`<polyline points="${o}" fill="none" stroke="${opt.col||SK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  fill+=`<polyline points="${o}" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="${w*.28}" stroke-linecap="round" transform="translate(${-w*.18},${-w*.12})"/>`;
+  // 關節紋
+  for(let k=1;k<pts.length-1;k++){
+    const a=pts[k-1],b=pts[k+1],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)||1,nx=-dy/l*w*.32,ny=dx/l*w*.32;
+    fill+=`<path d="M${pts[k].x-nx} ${pts[k].y-ny} Q${pts[k].x+dx/l*2} ${pts[k].y+dy/l*2} ${pts[k].x+nx} ${pts[k].y+ny}" stroke="${SKD}" stroke-width="1.4" fill="none"/>`;
+  }
+  if(opt.nail){const t=pts[pts.length-1],p=pts[pts.length-2],dx=t.x-p.x,dy=t.y-p.y,l=Math.hypot(dx,dy)||1,a=Math.atan2(dy,dx)*180/Math.PI;
+    const c=pt(t.x-dx/l*w*.42+(opt.nailOff||0)*(-dy/l),t.y-dy/l*w*.42+(opt.nailOff||0)*(dx/l));
+    fill+=`<ellipse cx="${c.x}" cy="${c.y}" rx="${w*.42}" ry="${w*.3}" transform="rotate(${a} ${c.x} ${c.y})" fill="#f7dccb" stroke="${SKD}" stroke-width="1.2"/>`;}
+  return {out,fill};
+}
+function fingerFrom(k,a,len,w,curl=0,opt){
+  const p1=mv(k,a,len*.45),p2=mv(p1,a+curl,len*.3),p3=mv(p2,a+curl*2,len*.25);
+  return finger([k,p1,p2,p3],w,opt);
+}
+function assemble(parts){return parts.map(p=>p.out).join('')+parts.map(p=>p.fill).join('');}
+
+// ---- 握球：投籃者後方視角 ----
+function gripFrontSVG(mode='grip'){
+  const bc=pt(202,178), r=122;
+  // 輔助手（左手，在球的左側）
+  const gPalm=`<path d="M58 400 L44 330 C60 300 74 276 84 262 C80 232 84 204 94 182 L124 192 C128 222 122 252 108 274 L118 400 Z" fill="url(#skinG)" stroke="${HL}" stroke-width="3" stroke-linejoin="round"/>`;
+  const gf=[[pt(98,184),22,64,13],[pt(106,182),18,74,14],[pt(113,185),14,70,14],[pt(120,190),8,58,13]].map(([k,a,l,w])=>fingerFrom(k,a,l,w,4,{nail:false}));
+    // 投籃手（右手，手背朝向我們）
+  const arm=`<path d="M182 400 L190 330 L242 330 L238 400 Z" fill="${SK}" stroke="${HL}" stroke-width="3"/>`;
+  const palm=`<path d="M190 334 C176 302 174 264 180 236 Q222 218 266 240 C270 280 258 314 244 334 Z" fill="url(#skinG)" stroke="${HL}" stroke-width="3" stroke-linejoin="round"/>`;
+  const hi=mode==='order';
+  const fs=[
+    fingerFrom(pt(189,238),-10,82,21,-1,{nail:true,col:hi?'#ffd43b':SK}),
+    fingerFrom(pt(216,230),4,90,22,0,{nail:true,col:hi?'#ffd43b':SK}),
+    fingerFrom(pt(237,233),14,82,20,1,{nail:true}),
+    fingerFrom(pt(258,244),28,64,17,2,{nail:true}),
+  ];
+  const thumb=fingerFrom(pt(188,306),-62,74,24,-6,{nail:true});
+  const shadow=`<g opacity=".25" stroke="#3d1d00" stroke-linecap="round" fill="none" transform="translate(6,6)">
+    <polyline points="189,238 175,158" stroke-width="20"/><polyline points="216,230 222,142" stroke-width="20"/><polyline points="237,233 257,155" stroke-width="18"/><polyline points="258,244 288,190" stroke-width="15"/><path d="M190 334 C176 302 174 264 180 236 Q222 218 266 240 C270 280 258 314 244 334 Z" fill="#3d1d00" stroke="none"/></g>`;
+  const knuck=[pt(193,240),pt(215,232),pt(237,235),pt(257,245)].map(p=>`<ellipse cx="${p.x}" cy="${p.y}" rx="7" ry="4" fill="${SKD}" opacity=".45"/>`).join('')+
+    `<path d="M200 300 q20 6 40 -2 M204 312 q16 4 32 -2" stroke="${SKD}" stroke-width="1.5" fill="none" opacity=".7"/>`;
+  let lab='';
+  if(mode==='grip'){
+    lab=`<line x1="${bc.x}" y1="40" x2="${bc.x}" y2="318" stroke="#1971c2" stroke-width="2" stroke-dasharray="6 6"/>`
+     +label(bc.x,32,'球的中心線','#1971c2','middle')
+     +`<line x1="298" y1="92" x2="206" y2="150" stroke="#e8590c" stroke-width="2"/>`+label(300,80,'食指、中指','#e8590c')+label(300,98,'在中心線兩側','#e8590c')
+     +`<line x1="330" y1="200" x2="262" y2="190" stroke="#2b8a3e" stroke-width="2"/>`+label(332,205,'五指張開','#2b8a3e')+label(332,223,'用指腹撐球','#2b8a3e')
+     +`<line x1="330" y1="290" x2="250" y2="290" stroke="#c92a2a" stroke-width="2"/>`+label(332,288,'掌心空出','#c92a2a')+label(332,306,'一點縫','#c92a2a')
+     +`<line x1="60" y1="120" x2="104" y2="150" stroke="#2b8a3e" stroke-width="2"/>`+label(4,108,'輔助手放側邊','#2b8a3e')+label(4,126,'只扶不推','#2b8a3e')
+     +`<line x1="70" y1="330" x2="128" y2="270" stroke="#868e96" stroke-width="2"/>`+label(6,350,'大拇指放鬆張開','#495057')
+     +label(150,388,'兩手大拇指約成「T」字','#1c2b4a');
+  } else {
+    const badge=(x,y,n,c)=>`<circle cx="${x}" cy="${y}" r="14" fill="${c}" stroke="#fff" stroke-width="3"/><text x="${x}" y="${y+6}" font-size="16" font-weight="bold" fill="#fff" text-anchor="middle">${n}</text>`;
+    lab=`<g filter="url(#glow)"><circle cx="177" cy="160" r="11" fill="#ffd43b" opacity=".9"/><circle cx="222" cy="150" r="11" fill="#ffd43b" opacity=".9"/></g>`
+     +badge(222,262,1,'#868e96')+badge(272,170,2,'#1971c2')+badge(199,118,3,'#e8590c')
+     +label(300,110,'最後離開','#e8590c')+label(300,128,'（食指、中指）','#e8590c');
+  }
+  return `<svg viewBox="0 0 440 400" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="440" height="400" fill="#f4f7fb"/>
+    ${bigBall(bc.x,bc.y,r)}${gPalm}${assemble(gf)}${shadow}${arm}${assemble([...fs,thumb].map((f,i)=>i<4?{out:f.out,fill:''}:f))}${palm}${fs.map(f=>f.fill).join('')}${thumb.fill}${knuck}${lab}</svg>`;
+}
+
+// ---- 握球：側面 ✅ / ❌ ----
+function gripSideSVG(ok){
+  const bc=ok?pt(120,100):pt(124,116), r=72;
+  const hand=`<path d="M100 182 C130 184 160 190 182 196 C196 200 204 206 208 216 L222 300 L176 300 L170 234 C150 228 120 218 98 202 Z" fill="url(#skinG)" stroke="${HL}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M150 214 q10 4 18 4" stroke="${SKD}" stroke-width="1.5" fill="none"/>`;
+  const fpts=ok?[pt(106,190),pt(80,173),pt(62,150),pt(52,122)]:[pt(106,192),pt(76,186),pt(56,174),pt(44,158)];
+  const f=finger(fpts,18,{nail:true,nailOff:-6});
+  const th=finger(ok?[pt(160,198),pt(140,172),pt(128,152)]:[pt(160,200),pt(140,184),pt(126,172)],15,{nail:true,nailOff:-5});
+  let lab='';
+  if(ok){lab=`<polygon points="${[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3;return (122+6*Math.cos(a)).toFixed(1)+','+(178+6*Math.sin(a)).toFixed(1)}).join(' ')}" fill="#ffd43b" stroke="#8a6d00" stroke-width="1.5"/>`
+      +`<line x1="128" y1="180" x2="196" y2="150" stroke="#c92a2a" stroke-width="2"/>`+label(196,140,'可塞一支鉛筆','#c92a2a','middle')
+      +label(8,250,'手腕後折','#1971c2')+label(8,268,'像端盤子','#1971c2')
+      +`<path d="M206 236 A30 30 0 0 0 176 206" fill="none" stroke="#1971c2" stroke-width="2.5"/>`;}
+  else{lab=`<path d="M100 150 L150 205 M150 150 L100 205" stroke="#c92a2a" stroke-width="5" opacity=".75"/>`+label(150,250,'掌心貼滿球','#c92a2a');}
+  return `<svg viewBox="0 0 260 300" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="260" height="300" fill="#f4f7fb"/>
+    ${ok?bigBall(bc.x,bc.y,r):''}${hand}${ok?'':bigBall(bc.x,bc.y,r)}${assemble([f,th])}${lab}</svg>`;
+}
+
+// ---- 手腕特寫分格 ----
+const WR=[
+ {t:'① 托球（端盤子）',d:'手腕往後折約 70～90 度，球放在指腹上，掌心留空隙。',cue:'<b>後折</b>：手背和前臂成「托盤」',
+  fa:-6,ha:-84,c:14,ba:62,bb:60,rot:0,ex:'cock'},
+ {t:'② 往上推',d:'手臂往前上方伸，手腕「保持後折」，手指還不出力。',cue:'<b>推</b>：手臂伸、手腕先別動',
+  fa:14,ha:-52,c:14,ba:62,bb:60,rot:0,ex:'push'},
+ {t:'③ 撥球',d:'手腕快速往前、往下壓，球從手掌上緣滾到指尖，開始後旋。',cue:'<b>壓</b>：手腕往下壓',
+  fa:22,ha:6,c:10,ba:62,bb:50,rot:-50,ex:'snap'},
+ {t:'④ 食指中指撥出',d:'最後由食指、中指的指尖把球撥出去，球帶著後旋離手。',cue:'<b>撥</b>：食指、中指最後碰球',
+  fa:24,ha:56,c:6,abs:[226,104],rot:-120,ex:'release'},
+ {t:'⑤ 鵝頸收手',d:'手腕完全放鬆下垂、手指指向籃框，停 2 秒；球穩定後旋飛向籃框。',cue:'<b>停</b>：鵝頸手、指向籃框',
+  fa:24,ha:118,c:18,abs:[226,52],rot:-240,ex:'hold'},
+];
+function drawWrist(p,i){
+  const E=pt(130,305), W=mv(E,p.fa,112), a=p.ha, R=46;
+  const K=mv(W,a,44), n=dirA(a+90);
+  const bc=p.abs?pt(p.abs[0],p.abs[1]):pt(W.x+dirA(a).x*p.ba+n.x*p.bb, W.y+dirA(a).y*p.ba+n.y*p.bb);
+  const fore=finger([E,W],34,{});
+  const palmF=finger([W,K],28,{});
+  const fg=fingerFrom(K,a,58,16,p.c,{nail:true,nailOff:-5});
+  const th=fingerFrom(mv(W,a,16),a+22,30,15,6,{nail:true,nailOff:-4});
+  const tip=(()=>{const p1=mv(K,a,58*.45),p2=mv(p1,a+p.c,58*.3);return mv(p2,a+p.c*2,58*.25);})();
+  let fx='';
+  const spin=(c,col='#2b8a3e')=>`<path d="M${c.x+R*.7} ${c.y-R*.95} A${R+10} ${R+10} 0 0 0 ${c.x-R*.95} ${c.y-R*.55}" fill="none" stroke="${col}" stroke-width="3.5" marker-end="url(#ah_2b8a3e)"/>`;
+  if(p.ex==='cock'){fx+=`<path d="M${W.x+22} ${W.y+14} A26 26 0 0 0 ${W.x+4} ${W.y-24}" fill="none" stroke="#1971c2" stroke-width="3"/>`+label(W.x+30,W.y+10,'手腕後折','#1971c2')+label(150,40,'球放在指腹上','#2b8a3e')+`<circle cx="${K.x+12}" cy="${K.y-13}" r="3" fill="#c92a2a"/><line x1="${K.x+12}" y1="${K.y-13}" x2="${K.x-14}" y2="${K.y+34}" stroke="#c92a2a" stroke-width="2"/>`+label(K.x-6,K.y+52,'掌心和球之間有空隙','#c92a2a','middle');}
+  if(p.ex==='push'){fx+=arrow(E.x+50,E.y-30,E.x+80,E.y-100,'#e8590c')+label(E.x+56,E.y-14,'手臂往前上推','#e8590c')+label(8,40,'手腕保持後折','#1971c2');}
+  if(p.ex==='snap'){fx+=`<path d="M${W.x-10} ${W.y-40} A40 40 0 0 1 ${W.x+34} ${W.y-22}" fill="none" stroke="#c92a2a" stroke-width="3.5" marker-end="url(#ah_c92a2a)"/>`+label(W.x+28,W.y+4,'手腕往下壓','#c92a2a')+spin(bc)+label(8,40,'球從掌心滾到指尖','#2b8a3e');}
+  if(p.ex==='release'){fx+=`<circle cx="${tip.x}" cy="${tip.y}" r="11" fill="#ffd43b" opacity=".85" filter="url(#glow)"/>`+label(8,40,'食指、中指最後撥','#e8590c')+spin(bc)+label(bc.x-R-8,bc.y+10,'後旋','#2b8a3e','end');}
+  if(p.ex==='hold'){fx+=`<line x1="${tip.x}" y1="${tip.y}" x2="${tip.x+50}" y2="${tip.y+50}" stroke="#1971c2" stroke-width="2" stroke-dasharray="4 4"/>`+label(272,292,'手指指向籃框','#1971c2','end')+label(8,40,'鵝頸：手腕放鬆下垂','#c92a2a')+spin(bc)
+      +'';}
+  // 球在手掌那一側：先畫球再畫手（手指會壓在球前面一點，看起來像托著）
+  return `<svg viewBox="0 0 280 300" xmlns="http://www.w3.org/2000/svg">${svgDefs()}<rect width="280" height="300" fill="#f4f7fb"/>
+    <path d="M${E.x-12} 300 L${E.x+24} 300" stroke="#e8590c" stroke-width="0"/>
+    ${bigBall(bc.x,bc.y,R,p.rot)}${assemble([fore,palmF,th,fg])}
+    <path d="M${W.x-14} ${W.y+6} q14 6 28 0" stroke="${SKD}" stroke-width="1.6" fill="none"/>
+    ${fx}<text x="10" y="292" font-size="20" font-weight="bold" fill="#e8590c">${i+1}</text></svg>`;
+}
+
+// ---- 球的旋轉比較 ----
+function spinSVG(){
+  const panel=(x,title,col,body)=>`<g transform="translate(${x},0)"><rect x="4" y="4" width="232" height="232" rx="12" fill="#fff" stroke="#dee2e6" stroke-width="2"/>
+    <text x="120" y="30" font-size="16" font-weight="bold" fill="${col}" text-anchor="middle">${title}</text>${body}</g>`;
+  const rim=`<line x1="168" y1="170" x2="226" y2="170" stroke="#c92a2a" stroke-width="5"/><line x1="226" y1="120" x2="226" y2="230" stroke="#868e96" stroke-width="4"/>`;
+  const a=panel(0,'✅ 後旋（倒轉）','#2b8a3e',rim+`<path d="M20 200 Q100 20 182 160" fill="none" stroke="#1c2b4a" stroke-width="2" stroke-dasharray="5 6"/>
+    ${bigBall(100,92,26,-30)}<path d="M118 60 A34 34 0 0 0 70 76" fill="none" stroke="#2b8a3e" stroke-width="3.5" marker-end="url(#ah_2b8a3e)"/>
+    <text x="20" y="226" font-size="13" fill="#2b8a3e">飛行穩、碰框會往下掉</text>`);
+  const b=panel(244,'❌ 沒有旋轉','#c92a2a',rim+`<path d="M20 200 Q100 70 190 168" fill="none" stroke="#1c2b4a" stroke-width="2" stroke-dasharray="5 6"/>
+    ${bigBall(100,118,26,0)}<path d="M190 168 L170 120" stroke="#c92a2a" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#ah_c92a2a)"/>
+    <text x="20" y="226" font-size="13" fill="#c92a2a">弧度平、碰框容易彈出</text>`);
+  const c=panel(488,'❌ 側旋（從後面看）','#c92a2a',`<line x1="120" y1="50" x2="120" y2="215" stroke="#1971c2" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="126" y="62" font-size="12" fill="#1971c2">籃框方向</text>
+    <g transform="rotate(-28 120 130)">${bigBall(120,130,40,0)}</g>
+    <path d="M150 168 A48 48 0 0 1 92 176" fill="none" stroke="#c92a2a" stroke-width="3.5" marker-end="url(#ah_c92a2a)"/>
+    <path d="M120 130 Q90 110 62 70" fill="none" stroke="#c92a2a" stroke-width="2.5" stroke-dasharray="4 3" marker-end="url(#ah_c92a2a)"/>
+    <text x="14" y="226" font-size="13" fill="#c92a2a">球線歪斜、往旁邊偏</text>`);
+  return `<svg viewBox="0 0 732 240" xmlns="http://www.w3.org/2000/svg">${svgDefs()}${a}${b}${c}</svg>`;
+}
+
+function mountSVG(id,html){const el=document.getElementById(id);if(!el)return;el.innerHTML=html;const s=el.querySelector('svg');s.innerHTML=s.innerHTML.replace(/id="(\w+)"/g,`id="$1_${id}"`).replace(/url\(#(\w+)\)/g,`url(#$1_${id})`);}
+mountSVG('gripFront',gripFrontSVG('grip'));
+mountSVG('gripOK',gripSideSVG(true));
+mountSVG('gripNG',gripSideSVG(false));
+mountSVG('fingerOrder',gripFrontSVG('order'));
+mountSVG('spinFig',spinSVG());
+const P_wr=makePlayer({list:WR,draw:drawWrist,frames:'framesW',dots:'dotsW',big:'bigFrameW',cap:'bigCapW',btn:'playBtnW',spd:'spdW'});
+</script>
+</body>
+</html>
