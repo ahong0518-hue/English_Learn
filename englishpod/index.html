@@ -158,6 +158,15 @@ textarea.cp{width:100%;min-height:120px;border:1.5px solid var(--line);border-ra
 .nozh .zh{display:none}
 .hostsec{margin-top:30px;border-top:1.5px solid var(--line);padding-top:20px}
 .hostsec details{border:1.5px solid var(--line);border-radius:14px}
+.fold{border:1.5px solid var(--line);border-radius:14px;margin-top:14px;background:var(--card)}
+.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;min-height:48px;font-weight:700;font-size:16px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::before{content:'▸';color:var(--acc);font-size:14px;transition:transform .15s}
+.fold[open]>summary::before{transform:rotate(90deg)}
+.fold>summary .c{font-weight:500;color:var(--mut);font-size:14px}
+.fold>summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:12px}
+.fold>.fb{padding:0 12px 14px}
+.fold>.fb>.tools:first-child{margin-top:0}
 .hostsec summary{cursor:pointer;padding:12px 14px;font-weight:700;min-height:44px}
 .host{display:grid;padding:0 12px 12px}
 .hr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;padding:8px 2px;border-top:1px solid var(--line)}
@@ -420,7 +429,10 @@ function lineHTML(e,i){const t=e.d[i][1];
  for(const k of [...new Set(e.v.map(w=>keyOf(w[0])).filter(k=>k.length>1))].sort((a,b)=>b.length-a.length)){
   const re=new RegExp('(^|[^A-Za-z\\u0001])('+reEsc(esc(k)).replace(/'|&#39;/g,"(?:'|’|&#39;)")+')(?![A-Za-z])','i');h=h.replace(re,(m,a,b)=>a+'\u0001'+b+'\u0002')}
  return h.replace(/\u0001/g,'<b class="kv">').replace(/\u0002/g,'</b>')}
+const FOLD={ep:0,o:{}};
+const fold=(k,title,count,body)=>`<details class="fold" data-f="${k}"${FOLD.o[k]?' open':''}><summary>${title}${count?` <span class="c">${count}</span>`:''}</summary><div class="fb">${body}</div></details>`;
 function renderEp(e){
+ if(FOLD.ep!==e.n){FOLD.ep=e.n;FOLD.o={}}
  if(P.ep!==e){stop();P.ep=e;P.line=-1;curSrc='';A.removeAttribute('src');$('#pSeek').value=0;$('#pCur').textContent='0:00';$('#pDur').textContent='0:00'}
  const ev=e.ev.map(x=>{const b=x[0],n=+x.slice(1),u=U[b][n];return u?`<a href="${EVU[b].url}#u${n}"><span class="bk ${b}">${b==='E'?'Elem':'Pre-Int'} ${n}</span><span><b>${esc(u[1])}</b><br><span class="et en" style="font-size:14px;color:var(--mut)">${esc(u[0])}</span></span><span aria-hidden="true">↗</span></a>`:''}).join('');
  const sib=D.filter(x=>x!==e&&x.ev.some(k=>e.ev.includes(k))).slice(0,8);
@@ -432,33 +444,31 @@ function renderEp(e){
   <div class="meta"><span class="tag">${esc(e.c||'EnglishPod')}</span><span class="tag">${LV[e.lv]}</span><a class="tag" href="#" data-th="${e.th}">${TH[e.th]}</a><span class="tag">${e.d.length} 句 · ${e.v.length} 個單字</span>${isDone(e.n)?'<span class="tag">✓ 已完成</span>':''}</div></div></section>
  <div class="wrap epgrid">
   <section class="sec"><h2>對話</h2>
-   <div class="tools"><button class="btn" id="blind" type="button" aria-pressed="${SET.blind}">🙈 盲聽：遮住英文</button><button class="btn" id="zhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button><button class="btn" id="nwMode" type="button" aria-pressed="${NW.on}">📝 生字模式${NW.on?'：點字收集':''}</button></div>
+   ${fold('dlg','📄 對話逐字稿',e.d.length+' 句',`   <div class="tools"><button class="btn" id="blind" type="button" aria-pressed="${SET.blind}">🙈 盲聽：遮住英文</button><button class="btn" id="zhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button><button class="btn" id="nwMode" type="button" aria-pressed="${NW.on}">📝 生字模式${NW.on?'：點字收集':''}</button></div>
    <p class="note">${!hasAudio(e)?`這一課的對話音檔在 <a href="${ARC}${pad(e.n)}dg.mp3" target="_blank" rel="noopener">archive.org</a>（另開分頁）。`:e.m?'點句子前面的 ▶ 只播那一句（下方按「重複」會一直重播，方便跟讀）；點句子本身顯示那一句的中文。下方 ▶ 播整段，「逐句跟讀」每句後停下來。紅字是本課單字。':'這一課沒有逐句時間點，可以整段播放。'}</p>
-   <div class="dlg${SET.blind?' blind':''}${NW.on?' nwon':''}${SET.zh?'':' nozh'}" id="dlg">${e.d.map((l,i)=>`<div class="ln${l[0]&&l[0]===sp[0]?' sA':l[0]&&l[0]===sp[1]?' sB':''}" data-i="${i}">${e.m&&e.m[i]&&hasAudio(e)?`<button class="lp" type="button" data-p="${i}" aria-label="播放這一句">▶</button>`:'<span class="lp0"></span>'}<span class="sp">${esc(l[0]||'·')}</span><span class="tx">${lineHTML(e,i)}${e.dz&&e.dz[i]?`<span class="zh">${esc(e.dz[i])}</span>`:''}</span></div>`).join('')}</div>
+   <div class="dlg${SET.blind?' blind':''}${NW.on?' nwon':''}${SET.zh?'':' nozh'}" id="dlg">${e.d.map((l,i)=>`<div class="ln${l[0]&&l[0]===sp[0]?' sA':l[0]&&l[0]===sp[1]?' sB':''}" data-i="${i}">${e.m&&e.m[i]&&hasAudio(e)?`<button class="lp" type="button" data-p="${i}" aria-label="播放這一句">▶</button>`:'<span class="lp0"></span>'}<span class="sp">${esc(l[0]||'·')}</span><span class="tx">${lineHTML(e,i)}${e.dz&&e.dz[i]?`<span class="zh">${esc(e.dz[i])}</span>`:''}</span></div>`).join('')}</div>`)}
    <div class="hostsec"><h2>🎙 主持人講解</h2>
     <div class="hp" id="hp"><p class="note" style="margin:0">載入講解音檔…</p></div>
-    <div class="sub">講解逐字稿</div>
-    <div class="tools"><button class="btn" id="hBlind" type="button" aria-pressed="${!!SET.hblind}">🙈 遮住英文</button><button class="btn" id="hzhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button></div>
+    ${fold('htr','📄 講解逐字稿','',`    <div class="tools"><button class="btn" id="hBlind" type="button" aria-pressed="${!!SET.hblind}">🙈 遮住英文</button><button class="btn" id="hzhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button></div>
     <p class="note">一邊用上面的播放器聽講解，一邊看逐字稿；點句子顯示那一句的中文。下方播放器的 ▶ 也能繼續播講解。</p>
-    <div class="dlg hdlg host${SET.zh?'':' nozh'}${SET.hblind?' blind':''}" id="host"><p class="note">載入中…</p></div>
-    ${e.v.length?`<div class="sub">單字原句複習</div>
-    <div class="tools"><button class="btn sun" id="rvPlay" type="button">▶ 播放單字複習</button></div>
+    <div class="dlg hdlg host${SET.zh?'':' nozh'}${SET.hblind?' blind':''}" id="host"><p class="note">載入中…</p></div>`)}
+    ${e.v.length?fold('rv','🔁 單字原句複習',e.v.length+' 個',`    <div class="tools"><button class="btn sun" id="rvPlay" type="button">▶ 播放單字複習</button></div>
     <p class="note">依序播放每個單字在對話裡的原句，每句後停一下讓你跟著說；點單字只播那一句。語速跟著下方播放器。</p>
-    <div class="rvl" id="rvl">${e.v.map((w,i)=>{const ok=rvOk(e,i);return`<div class="rvw${ok?'':' na'}" data-r="${i}"><span class="lp" aria-hidden="true">${ok?'▶':'·'}</span><span><span class="t">${esc(w[0])}</span>　<span class="z">${esc(w[2])}</span></span></div>`}).join('')}</div>`:''}</div>
+    <div class="rvl" id="rvl">${e.v.map((w,i)=>{const ok=rvOk(e,i);return`<div class="rvw${ok?'':' na'}" data-r="${i}"><span class="lp" aria-hidden="true">${ok?'▶':'·'}</span><span><span class="t">${esc(w[0])}</span>　<span class="z">${esc(w[2])}</span></span></div>`}).join('')}</div>`):''}</div>
    <div class="navep">${byN[e.n-1]?`<a class="btn" href="#ep-${e.n-1}">← Ep ${e.n-1}</a>`:'<span></span>'}
     <button class="btn ${isDone(e.n)?'':'sun'}" id="done" type="button">${isDone(e.n)?'✓ 已完成（再點取消）':'✓ 這課學完了'}</button>
     ${byN[e.n+1]?`<a class="btn" href="#ep-${e.n+1}">Ep ${e.n+1} →</a>`:'<span></span>'}</div>
   </section>
   <section class="sec"><h2>單字 <span class="note" style="margin:0">${st.length?'☆ '+st.length+' 個不熟':''}</span></h2>
-   <div class="tools"><span class="seg" id="vz" role="group" aria-label="自我測驗">${[['all','全部'],['z','遮中文'],['e','遮英文']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${SET.vz===v}">${t}</button>`).join('')}</span><a class="btn" href="#words" id="toCards">🃏 字卡</a></div>
+   ${e.v.length?fold('voc','📚 重點單字',e.v.length+' 個',`   <div class="tools"><span class="seg" id="vz" role="group" aria-label="自我測驗">${[['all','全部'],['z','遮中文'],['e','遮英文']].map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${SET.vz===v}">${t}</button>`).join('')}</span><a class="btn" href="#words" id="toCards">🃏 字卡</a></div>
    <div id="voc" class="${SET.vz==='z'?'hideZ':SET.vz==='e'?'hideE':''}">
     ${key.length?`<div class="sub" style="margin-top:0">重點單字</div><div class="voc">${key.map(vrow).join('')}</div>`:''}
     ${sup.length?`<div class="sub">補充單字</div><div class="voc">${sup.map(vrow).join('')}</div>`:''}
-    ${!e.v.length?'<p class="note">這一課沒有單字表。</p>':''}
-   </div>
+   </div>`):'<p class="note">這一課沒有單字表。</p>'}
    ${ev?`<div class="sub">對應的 EVU 單元</div><div class="evu">${ev}</div>`:''}
    ${sib.length?`<div class="sub">同主題的其他課</div><div class="sib">${sib.map(x=>`<a href="#ep-${x.n}">Ep ${x.n} ${esc(x.z)}</a>`).join('')}</div>`:''}
   </section></div>`;
+ view.querySelectorAll('.fold').forEach(d=>d.addEventListener('toggle',()=>{FOLD.o[d.dataset.f]=d.open}));
  $('#pTitle').textContent=`Ep ${e.n} · ${e.z}`;$('#pShadow').setAttribute('aria-pressed',P.shadow);$('#pLoop').setAttribute('aria-pressed',P.loop);
  $('#pPlay').disabled=!hasAudio(e);$('#pShadow').disabled=!e.m;uiPlay();markLine();
  view.querySelector('.meta').onclick=ev=>{const a=ev.target.closest('[data-th]');if(a){ev.preventDefault();SET.home={q:'',th:a.dataset.th,lv:'',se:'',st:''};saveSet();location.hash=''}};
@@ -480,12 +490,12 @@ function renderEp(e){
   if(SET.blind&&!ln.classList.contains('show')){ln.classList.add('show');return}
   ln.classList.toggle('zs')};
  $('#done').onclick=()=>{if(isDone(e.n))delete ST.done[e.n];else ST.done[e.n]=Date.now();save();renderEp(e)};
- $('#vz').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;SET.vz=b.dataset.v;saveSet();$('#vz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#voc').className=SET.vz==='z'?'hideZ':SET.vz==='e'?'hideE':'';$('#voc').querySelectorAll('.reveal').forEach(x=>x.classList.remove('reveal'))};
+ if($('#vz')){$('#vz').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;SET.vz=b.dataset.v;saveSet();$('#vz').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#voc').className=SET.vz==='z'?'hideZ':SET.vz==='e'?'hideE':'';$('#voc').querySelectorAll('.reveal').forEach(x=>x.classList.remove('reveal'))};
  $('#toCards').onclick=()=>{CARD.scope='ep:'+e.n;CARD.i=0;CARD.flip=false};
  $('#voc').onclick=ev=>{const s=ev.target.closest('[data-star]'),y=ev.target.closest('[data-say]'),vw=ev.target.closest('.vw');
   if(s){const i=+s.dataset.star,a=stars(e.n).slice(),k=a.indexOf(i);if(k>=0)a.splice(k,1);else a.push(i);if(a.length)ST.star[e.n]=a;else delete ST.star[e.n];save();s.setAttribute('aria-pressed',k<0);return}
   if(y){sayWord(e,+y.dataset.say);return}
-  if(vw)vw.classList.toggle('reveal')};
+  if(vw)vw.classList.toggle('reveal')}}
 }
 function lineOfWord(e,i){const k=keyOf(e.v[i][0]);return k?e.d.findIndex(l=>l[1].toLowerCase().replace(/’/g,"'").includes(k)):-1}
 function sayWord(e,i){const li=lineOfWord(e,i);
