@@ -253,7 +253,7 @@ let D=[],U={E:{},P:{}};const byN={};
 
 /* settings (this browser only) */
 const SK='epod.set.v1';
-let SET={speed:1,blind:false,zh:true,vz:'all',evb:'P',home:{q:'',th:'',lv:'',se:'',st:''},ls:{scope:'cur',th:'F',se:'Daily Life',from:1,to:30,ord:'seq',rep:1,gap:3,mode:'full',sleep:0,text:true}};
+let SET={speed:1,blind:false,zh:true,vz:'all',evb:'P',home:{q:'',th:'',lv:'',se:'',st:''},ls:{scope:'cur',th:'F',se:'Daily Life',from:1,to:30,ord:'seq',rep:1,gap:3,mode:'full',sleep:0,text:true,host:'pb'}};
 try{const o=JSON.parse(localStorage.getItem(SK)||'{}');SET={...SET,...o,home:{...SET.home,...o.home},ls:{...SET.ls,...o.ls}}}catch(e){}
 if(!SPEEDS.includes(SET.speed))SET.speed=1;
 const saveSet=()=>{try{localStorage.setItem(SK,JSON.stringify(SET))}catch(e){}};
@@ -286,7 +286,7 @@ const isDone=n=>!!ST.done[n];
 const stars=n=>ST.star[n]||[];
 
 /* audio engine: one element; gaps are silent WAV on the same element so a locked phone keeps playing */
-const A=new Audio();A.preload='auto';
+const A=new Audio();A.preload='auto';A.crossOrigin='anonymous';
 let tok=0,curSrc='';
 const P={ep:null,line:-1,playing:false,shadow:false,loop:false};
 const silCache={};
@@ -299,6 +299,9 @@ function silUrl(sec){sec=Math.max(0.3,Math.round(sec*10)/10);if(silCache[sec])re
 const epSrc=n=>ARC+pad(n)+'dg.mp3';
 const hasAudio=e=>!!e;
 const isSil=()=>curSrc.startsWith('blob:');
+let AC=null,GN=null;const boostGain=()=>SET.boost&&/rv\.mp3$/.test(curSrc)?2.5:1;
+function boostSet(){if(SET.boost&&!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();const sr=AC.createMediaElementSource(A);GN=AC.createGain();const cp=AC.createDynamicsCompressor();cp.threshold.value=-6;cp.ratio.value=8;sr.connect(GN).connect(cp).connect(AC.destination)}catch(e){AC=null}}if(AC){AC.resume&&AC.resume();GN.gain.value=boostGain()}}
+A.addEventListener('play',()=>{if(AC)boostSet()});
 function seg(src,from,to,rate){const my=tok;return new Promise(res=>{
  let done=false,iv=0;
  const fin=r=>{if(done)return;done=true;clearInterval(iv);A.removeEventListener('ended',onEnd);A.removeEventListener('timeupdate',chk);A.removeEventListener('error',onErr);res(r)};
@@ -434,14 +437,14 @@ function renderEp(e){
    <div class="dlg${SET.blind?' blind':''}${NW.on?' nwon':''}${SET.zh?'':' nozh'}" id="dlg">${e.d.map((l,i)=>`<div class="ln${l[0]&&l[0]===sp[0]?' sA':l[0]&&l[0]===sp[1]?' sB':''}" data-i="${i}">${e.m&&e.m[i]&&hasAudio(e)?`<button class="lp" type="button" data-p="${i}" aria-label="播放這一句">▶</button>`:'<span class="lp0"></span>'}<span class="sp">${esc(l[0]||'·')}</span><span class="tx">${lineHTML(e,i)}${e.dz&&e.dz[i]?`<span class="zh">${esc(e.dz[i])}</span>`:''}</span></div>`).join('')}</div>
    <div class="hostsec"><h2>🎙 主持人講解</h2>
     <div class="hp" id="hp"><p class="note" style="margin:0">載入講解音檔…</p></div>
+    <div class="sub">講解逐字稿</div>
+    <div class="tools"><button class="btn" id="hBlind" type="button" aria-pressed="${!!SET.hblind}">🙈 遮住英文</button><button class="btn" id="hzhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button></div>
+    <p class="note">一邊用上面的播放器聽講解，一邊看逐字稿；點句子顯示那一句的中文。下方播放器的 ▶ 也能繼續播講解。</p>
+    <div class="dlg hdlg host${SET.zh?'':' nozh'}${SET.hblind?' blind':''}" id="host"><p class="note">載入中…</p></div>
     ${e.v.length?`<div class="sub">單字原句複習</div>
     <div class="tools"><button class="btn sun" id="rvPlay" type="button">▶ 播放單字複習</button></div>
     <p class="note">依序播放每個單字在對話裡的原句，每句後停一下讓你跟著說；點單字只播那一句。語速跟著下方播放器。</p>
-    <div class="rvl" id="rvl">${e.v.map((w,i)=>{const ok=rvOk(e,i);return`<div class="rvw${ok?'':' na'}" data-r="${i}"><span class="lp" aria-hidden="true">${ok?'▶':'·'}</span><span><span class="t">${esc(w[0])}</span>　<span class="z">${esc(w[2])}</span></span></div>`}).join('')}</div>`:''}
-    <div class="sub">講解逐字稿</div>
-    <div class="tools"><button class="btn" id="hBlind" type="button" aria-pressed="${!!SET.hblind}">🙈 遮住英文</button><button class="btn" id="hzhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button></div>
-    <p class="note">可以一邊用上面的播放器聽講解，一邊看逐字稿。點句子顯示那一句的中文。</p>
-    <details id="hostD"${SET.hostOpen?' open':''}><summary>展開講解逐字稿與中文翻譯</summary><div class="dlg hdlg host${SET.zh?'':' nozh'}${SET.hblind?' blind':''}" id="host"><p class="note">載入中…</p></div></details></div>
+    <div class="rvl" id="rvl">${e.v.map((w,i)=>{const ok=rvOk(e,i);return`<div class="rvw${ok?'':' na'}" data-r="${i}"><span class="lp" aria-hidden="true">${ok?'▶':'·'}</span><span><span class="t">${esc(w[0])}</span>　<span class="z">${esc(w[2])}</span></span></div>`}).join('')}</div>`:''}</div>
    <div class="navep">${byN[e.n-1]?`<a class="btn" href="#ep-${e.n-1}">← Ep ${e.n-1}</a>`:'<span></span>'}
     <button class="btn ${isDone(e.n)?'':'sun'}" id="done" type="button">${isDone(e.n)?'✓ 已完成（再點取消）':'✓ 這課學完了'}</button>
     ${byN[e.n+1]?`<a class="btn" href="#ep-${e.n+1}">Ep ${e.n+1} →</a>`:'<span></span>'}</div>
@@ -467,8 +470,7 @@ function renderEp(e){
   $('#rvl').onclick=ev=>{const r=ev.target.closest('.rvw');if(!r||r.classList.contains('na'))return;const i=+r.dataset.r;sayWord(e,i);rvMark(i)};rvUI()}
  const loadHost=()=>hostPack(e.n).then(p=>{const el=$('#host');if(!el||location.hash!=='#ep-'+e.n)return;const x=p[e.n];
   el.innerHTML=x&&x.h.length?(x.s==='asr'?'<p class="note">這一課的英文是語音辨識的文字，可能有少數錯字。</p>':'')+hostHTML(x.h):'<p class="note">這一課的講解逐字稿還在整理中，可以先聽音檔。</p>'});
- $('#hostD').ontoggle=ev=>{SET.hostOpen=ev.currentTarget.open;saveSet();if(SET.hostOpen)loadHost()};
- if(SET.hostOpen)loadHost();
+ loadHost();
  hostIdx().then(()=>{if(location.hash==='#ep-'+e.n)hpFill(e)});
  $('#nwMode').onclick=()=>{NW.on=!NW.on;if(NW.on)toast('點對話裡的字，就會收進生字本');renderEp(e)};
  $('#dlg').onclick=ev=>{const ln=ev.target.closest('.ln');if(!ln)return;const i=+ln.dataset.i;
@@ -502,15 +504,17 @@ const hostSrc=(n,k=HA.kind)=>ARC+pad(n)+k+'.mp3';const isHostSrc=()=>/(pb|rv)\.m
 HA.dur={};A.addEventListener('loadedmetadata',()=>{const m=curSrc.match(/_(\d{4})(pb|rv)\.mp3$/);if(m&&isFinite(A.duration)){const k=+m[1]+m[2];if(!HA.dur[k]){HA.dur[k]=A.duration;if(P.ep&&P.ep.n===+m[1])hpLab(P.ep)}}});
 const hDur=(n,k)=>{const x=HA.idx&&HA.idx[n];return HA.dur[n+k]||(x?(k==='pb'?x[0]:x[1]-x[0]):0)};
 const hRange=(n,k)=>[0,hDur(n,k)||36000];
+const hostAvail=n=>true;
 function hpLab(e){const h=$('#hk');if(h)h.querySelectorAll('button').forEach(b=>{const d=hDur(e.n,b.dataset.k);b.textContent=(b.dataset.k==='pb'?'🎙 主持人講解':'📖 單字複習音檔')+(d?' '+fmt(d):'')});hpUI()}
 function hpFill(e){const el=$('#hp');if(!el)return;
  if(HA.n!==e.n){HA.n=e.n;HA.kind='pb'}
  el.innerHTML=`<span class="seg" id="hk" role="group" aria-label="選擇音檔">${[['pb','🎙 主持人講解'],['rv','📖 單字複習音檔']].map(([k,t])=>{const r=hRange(e.n,k);return`<button type="button" data-k="${k}" aria-pressed="${HA.kind===k}">${t}${hDur(e.n,k)?' '+fmt(hDur(e.n,k)):''}</button>`}).join('')}</span>
   <div class="pl1"><button class="play" id="hpPlay" type="button" aria-label="播放">▶</button><div class="prog"><input type="range" id="hpSeek" min="0" max="100" step="0.1" value="0" aria-label="講解播放進度"><div class="tm"><span id="hpCur">0:00</span><span id="hpDur">0:00</span></div></div></div>
-  <div class="pl2"><button class="ib" id="hpB" type="button" aria-label="倒退 10 秒">↺10</button><button class="ib" id="hpF" type="button" aria-label="快轉 10 秒">10↻</button><p class="note">語速跟著下方播放器；關掉螢幕也會繼續播。</p></div>`;
+  <div class="pl2"><button class="ib" id="hpB" type="button" aria-label="倒退 10 秒">↺10</button><button class="ib" id="hpF" type="button" aria-label="快轉 10 秒">10↻</button><button class="ib" id="hpVol" type="button" aria-pressed="${!!SET.boost}" title="單字複習音檔音量加大" style="width:auto;padding:0 12px">🔊 ${SET.boost?'音量加大：開':'音量加大'}</button><p class="note">語速跟著下方播放器；關掉螢幕也會繼續播。「音量加大」會把單字複習音檔放大，但 iPhone 關掉螢幕時可能會停。</p></div>`;
  $('#hk').onclick=ev=>{const b=ev.target.closest('button');if(!b||b.dataset.k===HA.kind)return;const was=HA.on;if(was)stop();HA.kind=b.dataset.k;$('#hk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));hpUI();if(was)playHost(e)};
  $('#hpPlay').onclick=()=>{if(HA.on)stop();else playHost(e)};
  const jump=d=>{const r=hRange(e.n,HA.kind);if(HA.on&&curSrc===hostSrc(e.n,HA.kind))A.currentTime=Math.min(r[1]-0.2,Math.max(r[0],A.currentTime+d));else{HA.pos[e.n+HA.kind]=Math.min(r[1]-0.2,Math.max(r[0],(HA.pos[e.n+HA.kind]??r[0])+d));hpUI()}};
+ $('#hpVol').onclick=ev=>{SET.boost=!SET.boost;saveSet();boostSet();ev.currentTarget.setAttribute('aria-pressed',SET.boost);ev.currentTarget.textContent='🔊 '+(SET.boost?'音量加大：開':'音量加大');toast(SET.boost?'單字複習音檔音量加大':'音量恢復原本')};
  $('#hpB').onclick=()=>jump(-10);$('#hpF').onclick=()=>jump(10);
  $('#hpSeek').oninput=ev=>{const r=hRange(e.n,HA.kind),t=r[0]+(+ev.target.value);if(HA.on&&curSrc===hostSrc(e.n,HA.kind))A.currentTime=t;else{HA.pos[e.n+HA.kind]=t;hpUI()}};
  hpUI()}
@@ -521,7 +525,7 @@ function hpUI(){const b=$('#hpPlay'),e=P.ep;if(!b||!e)return;const r=hRange(e.n,
 async function playHost(e){const k=HA.kind,r=hRange(e.n,k);if(!r)return;
  L.paused=false;stop();const my=++tok;P.ep=e;P.fixed=true;HA.on=true;HA.last=true;HA.cur=e.n+k;P.playing=true;uiPlay();mediaMeta(e,k==='pb'?'主持人講解':'單字複習音檔');hpUI();
  let st=HA.pos[e.n+k]??r[0];if(st>=r[1]-0.3)st=r[0];
- const ok=await seg(hostSrc(e.n,k),st,null,SET.speed);
+ const ok=await seg(hostSrc(e.n,k),st,k==='pb'?r[1]:null,SET.speed);
  if(my===tok){HA.on=false;P.playing=false;uiPlay();if(ok)delete HA.pos[e.n+k];hpUI()}}
 /* 單字複習: each word's sentence from the dialogue, with a pause to repeat it */
 const RV={on:false};
@@ -537,9 +541,11 @@ async function rvRun(e){L.paused=false;stop();const my=++tok;P.fixed=true;HA.las
  if(my===tok){P.playing=false;uiPlay();RV.on=false;rvUI();rvMark(-1)}}
 
 /* 純聽模式 */
-const L={on:false,paused:false,seq:[],qi:0,rep:0,ep:null,line:-1,endAt:0,resume:0};
-function lsPool(){const s=SET.ls;let l=D.filter(hasAudio);
- if(s.scope==='cur')return[byN[ST.last]&&hasAudio(byN[ST.last])?byN[ST.last]:D[0]];
+const L={on:false,paused:false,seq:[],qi:0,rep:0,ep:null,line:-1,endAt:0,resume:0,part:'dg'};
+const lsParts=e=>{const h=SET.ls.host;return!h||h==='none'||!hostAvail(e.n)?[]:h==='pb'?['pb']:['pb','rv']};
+const PART={pb:'主持人講解',rv:'單字複習音檔'};
+function lsPool(){const s=SET.ls;let l=s.host==='only'?D.filter(e=>hostAvail(e.n)):D.filter(hasAudio);
+ if(s.scope==='cur'){const c=byN[ST.last]||D[0];return s.host==='only'&&!hostAvail(c.n)?[]:[c]}
  if(s.scope==='th')return l.filter(e=>e.th===s.th);
  if(s.scope==='se')return l.filter(e=>s.se==='other'?!SER.includes(e.c):e.c===s.se);
  if(s.scope==='range'){const a=Math.min(+s.from||1,+s.to||1),b=Math.max(+s.from||1,+s.to||1);return l.filter(e=>e.n>=a&&e.n<=b)}
@@ -549,27 +555,33 @@ function lsPool(){const s=SET.ls;let l=D.filter(hasAudio);
  return l}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 async function lsRun(){
- stop();const my=++tok;L.on=true;L.paused=false;lsUI();
+ stop();const my=++tok;L.on=true;L.paused=false;lsUI();await hostIdx();if(my!==tok)return;
  try{navigator.wakeLock&&navigator.wakeLock.request('screen').catch(()=>{})}catch(e){}
  while(my===tok&&L.seq.length){
   if(L.endAt&&Date.now()>L.endAt){L.endAt=0;SET.ls.sleep=0;saveSet();break}
-  const e=L.seq[L.qi];L.ep=e;mediaMeta(e);lsUI();
+  const e=L.seq[L.qi];L.ep=e;
+  if(L.part==='dg'&&SET.ls.host!=='only'&&hasAudio(e)){mediaMeta(e);lsUI();
   if(SET.ls.mode==='shadow'&&e.m){for(let i=Math.max(0,L.line);i<e.m.length;i++){if(my!==tok)return;if(!e.m[i])continue;L.line=i;lsLine();
     if(!await seg(epSrc(e.n),e.m[i][0],e.m[i][1],SET.speed)||my!==tok)return;await sil((e.m[i][1]-e.m[i][0])/SET.speed+0.8);if(my!==tok)return}}
   else{const ok=await seg(epSrc(e.n),L.resume||0,null,SET.speed);L.resume=0;if(!ok||my!==tok)return}
   L.line=-1;L.resume=0;
   if(++L.rep<SET.ls.rep){await sil(2);if(my!==tok)return;continue}
-  L.rep=0;
+  L.rep=0}
+  const hs=SET.ls.host==='only'?(hostAvail(e.n)?['pb','rv']:[]):lsParts(e);
+  for(const k of hs.slice(Math.max(0,hs.indexOf(L.part)))){if(L.part==='dg'&&SET.ls.host!=='only'){await sil(1.5);if(my!==tok)return}
+   L.part=k;L.line=-1;mediaMeta(e,PART[k]);lsUI();const r=hRange(e.n,k);
+   const ok=await seg(hostSrc(e.n,k),L.resume||r[0],k==='pb'?r[1]:null,SET.speed);L.resume=0;if(!ok||my!==tok)return}
+  L.part='dg';
   if(L.qi+1>=L.seq.length){if(SET.ls.ord==='once')break;L.qi=0;if(SET.ls.ord==='rand')shuffle(L.seq)}else L.qi++;
   if(SET.ls.gap){lsUI();await sil(SET.ls.gap);if(my!==tok)return}
  }
  if(my===tok){L.on=false;L.paused=false;L.ep=null;lsUI()}
 }
-function lsStart(){L.seq=lsPool().slice();if(SET.ls.ord==='rand')shuffle(L.seq);L.qi=0;L.rep=0;L.line=-1;L.resume=0;L.endAt=SET.ls.sleep?Date.now()+SET.ls.sleep*60000:0;
+function lsStart(){L.seq=lsPool().slice();if(SET.ls.ord==='rand')shuffle(L.seq);L.qi=0;L.rep=0;L.line=-1;L.resume=0;L.part='dg';L.endAt=SET.ls.sleep?Date.now()+SET.ls.sleep*60000:0;
  if(!L.seq.length){toast('這個範圍沒有可以播的課');return}lsRun()}
-function lsToggle(){if(L.on){const t=isSil()?0:A.currentTime;stop();L.paused=true;L.resume=SET.ls.mode==='shadow'?0:t;lsUI()}else if(L.paused&&L.seq.length)lsRun();else lsStart()}
-function lsJump(d){if(!L.seq.length){lsStart();return}stop();L.qi=(L.qi+d+L.seq.length)%L.seq.length;L.rep=0;L.line=-1;L.resume=0;lsRun()}
-function lsLine(){const el=$('#lsLine');if(!el)return;const e=L.ep;el.textContent=!e?'選好範圍和聽法，按 ▶ 開始。可以關掉螢幕繼續聽。':SET.ls.text?(L.line>=0&&e.d[L.line]?e.d[L.line][1]:(e.m?'…':'這一課沒有逐句字幕')):'（文字已隱藏，專心聽）';
+function lsToggle(){if(L.on){const t=isSil()?0:A.currentTime;stop();L.paused=true;L.resume=SET.ls.mode==='shadow'&&L.part==='dg'?0:t;lsUI()}else if(L.paused&&L.seq.length)lsRun();else lsStart()}
+function lsJump(d){if(!L.seq.length){lsStart();return}stop();L.qi=(L.qi+d+L.seq.length)%L.seq.length;L.rep=0;L.line=-1;L.resume=0;L.part='dg';lsRun()}
+function lsLine(){const el=$('#lsLine');if(!el)return;const e=L.ep;el.textContent=!e?'選好範圍和聽法，按 ▶ 開始。可以關掉螢幕繼續聽。':L.part!=='dg'?(L.part==='pb'?'🎙 主持人講解中…':'📖 單字複習音檔'):SET.ls.text?(L.line>=0&&e.d[L.line]?e.d[L.line][1]:(e.m?'…':'這一課沒有逐句字幕')):'（文字已隱藏，專心聽）';
  const z=e&&SET.ls.text&&SET.zh&&e.dz&&L.line>=0?e.dz[L.line]:'';if(z){const s=document.createElement('span');s.className='zh';s.style.color='inherit';s.style.opacity='.85';s.textContent=z;el.appendChild(s)}}
 function lsUI(){const n=$('#lsNow');if(!n)return;const e=L.ep||(L.paused&&L.seq[L.qi])||null;
  n.querySelector('h2').textContent=e?e.z:'純聽模式';
@@ -591,6 +603,7 @@ function renderListen(){const s=SET.ls,o=(v,t,c)=>`<option value="${v}"${String(
    <label id="fSe">系列<select id="lsSe">${[...SER,'other'].map(k=>o(k,k==='other'?'其他':k,s.se)).join('')}</select></label>
    <div class="row" id="fRa"><label>從 Ep<input type="number" id="lsFrom" min="1" max="365" value="${s.from}"></label><label>到 Ep<input type="number" id="lsTo" min="1" max="365" value="${s.to}"></label></div>
    <label>聽法<select id="lsMode">${o('full','整段連續播放',s.mode)}${o('shadow','逐句跟讀：每句後停下來',s.mode)}</select></label>
+   <label>主持人講解<select id="lsHost">${[['none','不播，只聽對話'],['pb','對話後接主持人講解'],['all','對話後接講解＋單字複習音檔'],['only','只聽講解＋單字複習音檔']].map(([v,t])=>o(v,t,s.host)).join('')}</select></label>
    <div class="row"><label>每課聽幾遍<select id="lsRep">${[1,2,3].map(x=>o(x,x+' 遍',s.rep)).join('')}</select></label>
    <label>課與課之間<select id="lsGap">${[0,3,5,10].map(x=>o(x,x?'停 '+x+' 秒':'不停',s.gap)).join('')}</select></label></div>
    <div class="row"><label>順序<select id="lsOrd">${o('seq','依序循環',s.ord)}${o('rand','隨機',s.ord)}${o('once','播完一輪就停',s.ord)}</select></label>
@@ -599,8 +612,8 @@ function renderListen(){const s=SET.ls,o=(v,t,c)=>`<option value="${v}"${String(
    <div class="sub" style="margin:0" id="lsCnt"></div><div class="queue" id="lsQ"></div>
   </div></div>`;
  const vis=()=>{$('#fTh').hidden=SET.ls.scope!=='th';$('#fSe').hidden=SET.ls.scope!=='se';$('#fRa').hidden=SET.ls.scope!=='range'};vis();
- const bind=(id,k,num)=>{$(id).onchange=ev=>{SET.ls[k]=ev.target.type==='checkbox'?ev.target.checked:num?+ev.target.value:ev.target.value;saveSet();vis();if(['scope','th','se','from','to'].includes(k)&&!L.on){L.seq=[];L.paused=false}lsUI()}};
- bind('#lsScope','scope');bind('#lsTh','th');bind('#lsSe','se');bind('#lsFrom','from',1);bind('#lsTo','to',1);bind('#lsMode','mode');bind('#lsRep','rep',1);bind('#lsGap','gap',1);bind('#lsOrd','ord');bind('#lsTx','text');
+ const bind=(id,k,num)=>{$(id).onchange=ev=>{SET.ls[k]=ev.target.type==='checkbox'?ev.target.checked:num?+ev.target.value:ev.target.value;saveSet();vis();if(['scope','th','se','from','to','host'].includes(k)&&!L.on){L.seq=[];L.paused=false}lsUI()}};
+ bind('#lsScope','scope');bind('#lsTh','th');bind('#lsSe','se');bind('#lsFrom','from',1);bind('#lsTo','to',1);bind('#lsMode','mode');bind('#lsRep','rep',1);bind('#lsGap','gap',1);bind('#lsOrd','ord');bind('#lsTx','text');bind('#lsHost','host');
  $('#lsSl').onchange=ev=>{SET.ls.sleep=+ev.target.value;saveSet();L.endAt=SET.ls.sleep&&(L.on||L.paused)?Date.now()+SET.ls.sleep*60000:0;lsUI()};
  $('#lsPlay').onclick=lsToggle;$('#lsPrev').onclick=()=>lsJump(-1);$('#lsNext').onclick=()=>lsJump(1);
  $('#lsStop').onclick=()=>{stop();L.paused=false;L.seq=[];L.ep=null;L.endAt=0;lsUI()};
