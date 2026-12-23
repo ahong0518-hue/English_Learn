@@ -75,7 +75,7 @@ nav.tabs a[aria-current=page]{background:#fff;color:var(--red)}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
 .tag{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-size:14px;color:#fff;text-decoration:none;display:inline-flex;align-items:center;min-height:32px}
 a.tag:hover{background:#fff;color:var(--red)}
-.epgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding:22px 0 170px}
+.epgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;padding-block:22px 170px}
 .sec h2{font-size:22px;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .dlg{display:grid;gap:4px}
@@ -111,6 +111,7 @@ b.kv{font-weight:700;color:var(--redk);text-decoration:underline 2px;text-decora
 .navep{display:flex;gap:8px;justify-content:space-between;margin-top:22px;flex-wrap:wrap}
 .player{position:fixed;inset-inline:0;bottom:0;background:var(--bg);border-top:1.5px solid var(--line);box-shadow:0 -8px 30px rgba(0,0,0,.08);z-index:20;padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
 .player .wrap{display:grid;gap:6px}
+.trk{display:flex;width:100%;max-width:560px}.trk button{flex:1;white-space:nowrap}.trk button:disabled{opacity:.4}
 .pl1{display:flex;gap:12px;align-items:center}
 .play{width:54px;height:54px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:22px;flex:none}
 .play:disabled{opacity:.4}
@@ -120,7 +121,7 @@ b.kv{font-weight:700;color:var(--redk);text-decoration:underline 2px;text-decora
 .pl2{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .ptitle{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 [hidden]{display:none!important}
-.lsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding:24px 0 60px}
+.lsgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;padding-block:24px 60px}
 .panel{border:1.5px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px;align-content:start}
 .panel label{display:grid;gap:6px;font-weight:500}
 .panel select,.panel input[type=number]{padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-size:16px;min-height:44px;width:100%}
@@ -152,7 +153,7 @@ b.kv{font-weight:700;color:var(--redk);text-decoration:underline 2px;text-decora
 textarea.cp{width:100%;min-height:120px;border:1.5px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font-size:15px;margin-bottom:10px}
 .ph{font-size:clamp(30px,4.5vw,44px);line-height:1.05;margin:0 0 6px}
 @media(max-width:820px){.herogrid,.epgrid,.lsgrid{grid-template-columns:minmax(0,1fr)}.epgrid{padding-bottom:190px}}
-@media(max-width:600px){header.top .wrap{gap:4px;padding-block:6px}nav.tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav.tabs a{justify-content:center;padding:6px 4px;font-size:15px;white-space:nowrap}.pl2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pl2>*{flex:none}.pl2 .seg{flex-wrap:nowrap}.pl2 .seg button{padding:6px 8px;min-width:40px;min-height:40px}.pl2 .btn{padding:6px 10px;min-height:40px}.pl2 .ib{min-width:40px;min-height:40px}.ptitle{display:none}.play{width:48px;height:48px}.player{padding-top:6px}.epgrid{padding-bottom:150px}}
+@media(max-width:600px){header.top .wrap{gap:4px;padding-block:6px}nav.tabs{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}nav.tabs a{justify-content:center;padding:6px 4px;font-size:15px;white-space:nowrap}.pl2{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.pl2>*{flex:none}.pl2 .seg{flex-wrap:nowrap}.pl2 .seg button{padding:6px 8px;min-width:40px;min-height:40px}.pl2 .btn{padding:6px 10px;min-height:40px}.pl2 .ib{min-width:40px;min-height:40px}.ptitle{display:none}.play{width:48px;height:48px}.player{padding-top:6px}.epgrid{padding-bottom:200px}.trk button{padding:6px 4px;font-size:14px;min-height:40px}}
 #nwc{margin-inline-start:4px}
 .zh{display:block;font-size:15px;line-height:1.5;color:var(--mut);margin-top:3px}
 .nozh .zh{display:none}
@@ -224,6 +225,7 @@ textarea.cp{width:100%;min-height:120px;border:1.5px solid var(--line);border-ra
 <div class="banner" id="banner" hidden><div class="wrap" id="bannerT"></div></div>
 <main id="view"><div class="wrap"><p class="note" id="loading">載入課程資料中…</p></div></main>
 <div class="player" id="player" hidden><div class="wrap">
+ <span class="seg trk" id="pTrk" role="group" aria-label="播放內容"></span>
  <div class="pl1">
   <button class="play" id="pPlay" type="button" aria-label="播放">▶</button>
   <div class="prog"><div class="ptitle" id="pTitle"></div><input type="range" id="pSeek" min="0" max="100" step="0.1" value="0" aria-label="播放進度"><div class="tm"><span id="pCur">0:00</span><span id="pDur">0:00</span></div></div>
@@ -296,7 +298,8 @@ const stars=n=>ST.star[n]||[];
 
 /* audio engine: one element; gaps are silent WAV on the same element so a locked phone keeps playing */
 const A=new Audio();A.preload='auto';A.crossOrigin='anonymous';
-let tok=0,curSrc='';
+let tok=0,curSrc='',ownPause=false;
+const hush=()=>{if(!A.paused){ownPause=true;A.pause()}};
 const P={ep:null,line:-1,playing:false,shadow:false,loop:false};
 const silCache={};
 function silUrl(sec){sec=Math.max(0.3,Math.round(sec*10)/10);if(silCache[sec])return silCache[sec];
@@ -313,22 +316,37 @@ function boostSet(){if(SET.boost&&!AC){try{AC=new (window.AudioContext||window.w
 A.addEventListener('play',()=>{if(AC)boostSet()});
 function seg(src,from,to,rate){const my=tok;return new Promise(res=>{
  let done=false,iv=0;
- const fin=r=>{if(done)return;done=true;clearInterval(iv);A.removeEventListener('ended',onEnd);A.removeEventListener('timeupdate',chk);A.removeEventListener('error',onErr);res(r)};
- const chk=()=>{if(my!==tok)return fin(false);if(to!=null&&A.currentTime>=to-0.04){A.pause();fin(true)}};
- const onEnd=()=>fin(my===tok),onErr=()=>{toast('音檔載入失敗');fin(false)};
+ const fin=r=>{if(done)return;done=true;clearInterval(iv);A.removeEventListener('ended',onEnd);A.removeEventListener('timeupdate',chk);A.removeEventListener('error',onErr);res(r);if(!r&&my===tok)stop()};
+ const chk=()=>{if(my!==tok)return fin(false);if(to!=null&&A.currentTime>=to-0.04){hush();fin(true)}};
+ const onEnd=()=>fin(my===tok),onErr=()=>{if(my===tok){toast('音檔載入失敗');curSrc=''}fin(false)};
  const go=()=>{if(my!==tok)return fin(false);try{if(from!=null&&Math.abs(A.currentTime-from)>0.05)A.currentTime=from}catch(e){}
   A.defaultPlaybackRate=rate;A.playbackRate=rate;A.play().then(()=>{A.playbackRate=rate}).catch(()=>fin(false));iv=setInterval(chk,50)};
  A.addEventListener('ended',onEnd);A.addEventListener('timeupdate',chk);A.addEventListener('error',onErr);
  if(curSrc!==src){curSrc=src;A.src=src;A.addEventListener('loadedmetadata',go,{once:true});A.load()}else go()})}
 const sil=sec=>seg(silUrl(sec),0,null,1);
-function stop(){tok++;if(HA.on){if(isHostSrc())HA.pos[HA.cur]=A.currentTime;HA.on=false;setTimeout(hpUI)}A.pause();P.playing=false;uiPlay();if(L.on){L.on=false}if(RV.on){RV.on=false;rvUI();rvMark(-1)}lsUI()}
+function stop(){keepPos();tok++;hush();P.playing=false;uiPlay();if(L.on){L.on=false}if(RV.on){RV.on=false;rvUI();rvMark(-1)}lsUI()}
 function lineAt(e,t){const m=e.m;if(!m)return -1;let k=-1;for(let i=0;i<m.length;i++)if(m[i]&&m[i][0]<=t+0.05)k=i;return k}
 
-/* episode player */
+/* one player, three tracks per lesson: dg dialogue, pb commentary, rv official word review. Position is kept per track. */
+const T={k:'dg',pos:{},dur:{},drag:false};
+const TRK={dg:'💬 對話',pb:'🎙 主持人講解',rv:'📖 單字複習'};
+const onEp=e=>!!e&&location.hash==='#ep-'+e.n;
+const trkOk=(e,k)=>k==='dg'?hasAudio(e):hostAvail(e.n);
+const srcOf=(n,k)=>k==='dg'?epSrc(n):hostAvail(n)?hostSrc(n,k):'';
+const loaded=(e,k)=>curSrc!==''&&curSrc===srcOf(e.n,k)&&A.readyState>0;
+const posOf=(e,k)=>loaded(e,k)?A.currentTime:T.pos[e.n+k]||0;
+const lastEnd=e=>e.m?Math.max(0,...e.m.filter(Boolean).map(x=>x[1])):0;
+const durOf=(e,k)=>(k!=='dg'&&hDur(e.n,k))||T.dur[e.n+k]||(k==='dg'?lastEnd(e):0);
+function setPos(e,k,t){T.pos[e.n+k]=t;if(loaded(e,k))A.currentTime=t}
+function keepPos(){const e=P.ep;if(!e)return;
+ if(isSil()){if(P.playing&&onEp(e)&&T.k==='dg'&&e.m&&e.m[P.line]&&(P.shadow||P.fixed))T.pos[e.n+'dg']=e.m[P.line][0];return}
+ for(const k of['dg','pb','rv'])if(loaded(e,k))T.pos[e.n+k]=A.currentTime}
+const startOf=(e,k)=>{const t=posOf(e,k),d=durOf(e,k);return d&&t>=d-0.3?0:t};
+function playCur(){const e=P.ep;if(!e)return;if(T.k==='dg')playEp(e);else playHost(e,T.k)}
+function pickTrack(k){const e=P.ep;if(!e||!trkOk(e,k)||(k===T.k&&!RV.on))return;const was=P.playing;stop();T.k=k;trackUI();if(was)playCur()}
 async function playEp(e,fromLine){
  if(!hasAudio(e)){toast('這一課沒有對話音檔');return}
- const resume=fromLine==null&&curSrc===epSrc(e.n)&&A.currentTime<(A.duration||1e9)-0.3?A.currentTime:0;
- L.paused=false;stop();const my=++tok;P.ep=e;P.fixed=false;HA.last=false;P.playing=true;uiPlay();mediaMeta(e);
+ L.paused=false;stop();const resume=fromLine==null?startOf(e,'dg'):0,my=++tok;P.ep=e;P.fixed=false;T.k='dg';P.playing=true;trackUI();mediaMeta(e);
  if(ST.last!==e.n){ST.last=e.n;save()}
  const m=e.m;
  if(P.shadow&&m){
@@ -339,35 +357,59 @@ async function playEp(e,fromLine){
    i=0}while(P.loop&&my===tok);
  }else{
   let from=fromLine!=null&&m&&m[fromLine]?m[fromLine][0]:resume;
-  do{if(!await seg(epSrc(e.n),from,null,SET.speed)||my!==tok)return;from=0;if(P.loop)await sil(1.5)}while(P.loop&&my===tok);
+  do{if(!await seg(epSrc(e.n),from,null,SET.speed)||my!==tok)return;from=0;if(P.loop){await sil(1.5);if(my!==tok)return}}while(P.loop&&my===tok);
  }
- if(my===tok){P.playing=false;uiPlay()}
+ if(my===tok)endTrack(e,'dg')
 }
-function uiPlay(){const b=$('#pPlay');b.textContent=P.playing?'⏸':'▶';b.setAttribute('aria-label',P.playing?'暫停':'播放')}
+function endTrack(e,k){P.playing=false;setPos(e,k,0);if(k==='dg'){P.line=-1;markLine()}trackUI()}
+function uiPlay(){const b=$('#pPlay');b.textContent=P.playing?'⏸':'▶';b.setAttribute('aria-label',P.playing?'暫停':'播放');hkUI()}
+function hkUI(){const h=$('#hk'),e=P.ep;if(!h||!e)return;h.querySelectorAll('button[data-k]').forEach(b=>{const k=b.dataset.k,on=P.playing&&T.k===k,d=durOf(e,k);
+ b.textContent=(on?'⏸ ':'▶ ')+(k==='pb'?'主持人講解':'單字複習音檔')+(d?' '+fmt(d):'');b.setAttribute('aria-pressed',on)})}
+function progUI(){const e=P.ep;if(!e||T.drag)return;const d=durOf(e,T.k),t=posOf(e,T.k),s=$('#pSeek');s.max=d||100;s.value=t;$('#pCur').textContent=fmt(t);$('#pDur').textContent=d?fmt(d):'--:--'}
+/* everything the bar shows for the current lesson and track */
+function trackUI(){const e=P.ep;if(!e)return;const dg=T.k==='dg';
+ $('#pTrk').innerHTML=['dg','pb','rv'].map(k=>`<button type="button" data-k="${k}" aria-pressed="${T.k===k}"${trkOk(e,k)?'':' disabled'}>${TRK[k]}</button>`).join('');
+ $('#pTitle').textContent=`Ep ${e.n} · ${e.z}${dg?'':' · '+PART[T.k]}`;
+ $('#pPlay').disabled=!trkOk(e,T.k);$('#pShadow').disabled=!dg||!e.m;
+ $('#pBack').hidden=!dg;const a=$('#pPrevL'),b=$('#pNextL'),ln=dg&&!!e.m;
+ a.textContent=ln?'⏮':'↺10';b.textContent=ln?'⏭':'10↻';a.setAttribute('aria-label',ln?'上一句':'倒退 10 秒');b.setAttribute('aria-label',ln?'下一句':'快轉 10 秒');
+ uiPlay();progUI()}
+function seekTo(t){const e=P.ep,k=T.k;if(!e)return;const d=durOf(e,k);t=Math.max(0,d?Math.min(d-0.2,t):t);
+ if(k==='dg'&&P.playing&&(P.shadow||P.fixed)){const i=lineAt(e,t);if(P.shadow&&e.m)playEp(e,Math.max(0,i));else{stop();setPos(e,k,t);playEp(e)}return}
+ setPos(e,k,t);if(k==='dg'&&e.m){P.line=lineAt(e,t);markLine()}progUI()}
 function markLine(){const box=$('#dlg');if(!box)return;box.querySelectorAll('.ln').forEach((el,i)=>el.classList.toggle('cur',i===P.line));
+ const f=box.closest('.fold');if(f&&!f.open)return;
  const c=box.querySelector('.ln.cur');if(c&&P.playing){const r=c.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-190)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
+A.addEventListener('loadedmetadata',()=>{const e=P.ep;if(!e||isSil()||!isFinite(A.duration))return;for(const k of['dg','pb','rv'])if(loaded(e,k))T.dur[e.n+k]=A.duration;hkUI()});
+A.addEventListener('seeked',()=>{if(P.ep&&loaded(P.ep,T.k))progUI()});
+/* paused from outside (headphones unplugged, a call): show it as paused */
+A.addEventListener('play',()=>{ownPause=false});
+A.addEventListener('pause',()=>{if(ownPause){ownPause=false;return}if(A.ended)return;if(L.on)lsToggle();else if(P.playing)stop()});
 A.addEventListener('timeupdate',()=>{
+ if(L.on&&L.endAt&&Date.now()>L.endAt){lsToggle();L.endAt=0;SET.ls.sleep=0;saveSet();const x=$('#lsSl');if(x)x.value='0';lsUI();return}
  if(isSil())return;
- if(HA.on&&isHostSrc()){hpUI();return}
- if(P.ep&&curSrc===epSrc(P.ep.n)&&!$('#player').hidden){const s=$('#pSeek');s.max=A.duration||100;s.value=A.currentTime;$('#pCur').textContent=fmt(A.currentTime);$('#pDur').textContent=fmt(A.duration);
-  if(!P.shadow&&!P.fixed){const k=lineAt(P.ep,A.currentTime);if(k!==P.line){P.line=k;markLine()}}}
+ if(P.ep&&!$('#player').hidden&&!A.paused&&loaded(P.ep,T.k)){progUI();
+  if(T.k==='dg'&&!P.shadow&&!P.fixed){const k=lineAt(P.ep,A.currentTime);if(k!==P.line){P.line=k;markLine()}}}
  if(L.on&&L.ep&&curSrc===epSrc(L.ep.n)&&SET.ls.mode!=='shadow'){const k=lineAt(L.ep,A.currentTime);if(k!==L.line){L.line=k;lsLine()}}
 });
 function mediaMeta(e,what){try{if(!('mediaSession' in navigator))return;navigator.mediaSession.metadata=new MediaMetadata({title:'Ep '+e.n+' · '+e.z+(what?' · '+what:''),artist:e.t,album:'EnglishPod 365'});
  const ms=navigator.mediaSession,inLs=()=>L.on||L.paused;
- ms.setActionHandler('play',()=>{if(inLs())lsToggle();else if(P.ep&&HA.last)playHost(P.ep);else if(P.ep)playEp(P.ep)});
+ ms.setActionHandler('play',()=>{if(inLs())lsToggle();else playCur()});
  ms.setActionHandler('pause',()=>{if(inLs())lsToggle();else stop()});
- ms.setActionHandler('nexttrack',()=>{if(inLs())lsJump(1);else if(HA.last&&isHostSrc())A.currentTime+=10;else stepLine(1)});
- ms.setActionHandler('previoustrack',()=>{if(inLs())lsJump(-1);else if(HA.last&&isHostSrc())A.currentTime=Math.max(0,A.currentTime-10);else stepLine(-1)})}catch(x){}}
-function stepLine(d){const e=P.ep;if(!e)return;if(!e.m){if(curSrc===epSrc(e.n))A.currentTime=Math.max(0,A.currentTime+d*5);return}
- const i=Math.max(0,Math.min(e.m.length-1,(P.line<0?(d>0?-1:0):P.line)+d));P.line=i;markLine();playEp(e,i)}
+ ms.setActionHandler('nexttrack',()=>{if(inLs())lsJump(1);else stepLine(1)});
+ ms.setActionHandler('previoustrack',()=>{if(inLs())lsJump(-1);else stepLine(-1)})}catch(x){}}
+function stepLine(d){const e=P.ep;if(!e)return;if(T.k!=='dg'||!e.m){seekTo(posOf(e,T.k)+d*10);return}
+ let i=(P.line<0?(d>0?-1:0):P.line)+d;while(i>=0&&i<e.m.length&&!e.m[i])i+=d;
+ if(i<0)i=e.m.findIndex(Boolean);if(i<0||i>=e.m.length)return;P.line=i;markLine();playEp(e,i)}
 function initPlayer(){
  $('#pSpeed').innerHTML=SPEEDS.map(s=>`<button type="button" data-s="${s}" aria-pressed="${s===SET.speed}">${s}×</button>`).join('');
  $('#pSpeed').onclick=ev=>{const b=ev.target.closest('button');if(b)setSpeed(+b.dataset.s)};
- $('#pPlay').onclick=()=>{if(P.playing)stop();else if(P.ep&&HA.last&&location.hash==='#ep-'+P.ep.n&&hRange(P.ep.n,HA.kind))playHost(P.ep);else if(P.ep)playEp(P.ep)};
- $('#pBack').onclick=()=>{if(P.ep&&curSrc===epSrc(P.ep.n))A.currentTime=Math.max(0,A.currentTime-5)};
+ $('#pPlay').onclick=()=>{if(P.playing)stop();else playCur()};
+ $('#pTrk').onclick=ev=>{const b=ev.target.closest('button');if(b)pickTrack(b.dataset.k)};
+ $('#pBack').onclick=()=>{if(P.ep)seekTo(posOf(P.ep,T.k)-5)};
  $('#pPrevL').onclick=()=>stepLine(-1);$('#pNextL').onclick=()=>stepLine(1);
- $('#pSeek').oninput=ev=>{if(P.ep&&curSrc===epSrc(P.ep.n))A.currentTime=+ev.target.value};
+ $('#pSeek').oninput=ev=>{T.drag=true;$('#pCur').textContent=fmt(+ev.target.value)};
+ $('#pSeek').onchange=ev=>{T.drag=false;seekTo(+ev.target.value)};
  $('#pLoop').onclick=ev=>{P.loop=!P.loop;ev.currentTarget.setAttribute('aria-pressed',P.loop)};
  $('#pShadow').onclick=ev=>{if(P.ep&&!P.ep.m){toast('這一課沒有逐句時間點');return}P.shadow=!P.shadow;ev.currentTarget.setAttribute('aria-pressed',P.shadow);if(P.playing)playEp(P.ep,Math.max(0,P.line))};
 }
@@ -433,7 +475,7 @@ const FOLD={ep:0,o:{}};
 const fold=(k,title,count,body)=>`<details class="fold" data-f="${k}"${FOLD.o[k]?' open':''}><summary>${title}${count?` <span class="c">${count}</span>`:''}</summary><div class="fb">${body}</div></details>`;
 function renderEp(e){
  if(FOLD.ep!==e.n){FOLD.ep=e.n;FOLD.o={}}
- if(P.ep!==e){stop();P.ep=e;P.line=-1;curSrc='';A.removeAttribute('src');$('#pSeek').value=0;$('#pCur').textContent='0:00';$('#pDur').textContent='0:00'}
+ if(P.ep!==e){stop();P.ep=e;P.line=-1;P.fixed=false;T.k=hasAudio(e)?'dg':T.k;curSrc='';A.removeAttribute('src')}else if(L.on)stop()
  const ev=e.ev.map(x=>{const b=x[0],n=+x.slice(1),u=U[b][n];return u?`<a href="${EVU[b].url}#u${n}"><span class="bk ${b}">${b==='E'?'Elem':'Pre-Int'} ${n}</span><span><b>${esc(u[1])}</b><br><span class="et en" style="font-size:14px;color:var(--mut)">${esc(u[0])}</span></span><span aria-hidden="true">↗</span></a>`:''}).join('');
  const sib=D.filter(x=>x!==e&&x.ev.some(k=>e.ev.includes(k))).slice(0,8);
  const sp=[...new Set(e.d.map(l=>l[0]))],st=stars(e.n);
@@ -450,7 +492,7 @@ function renderEp(e){
    <div class="hostsec"><h2>🎙 主持人講解</h2>
     <div class="hp" id="hp"><p class="note" style="margin:0">載入講解音檔…</p></div>
     ${fold('htr','📄 講解逐字稿','',`    <div class="tools"><button class="btn" id="hBlind" type="button" aria-pressed="${!!SET.hblind}">🙈 遮住英文</button><button class="btn" id="hzhT" type="button" aria-pressed="${SET.zh}">中文翻譯</button></div>
-    <p class="note">一邊用上面的播放器聽講解，一邊看逐字稿；點句子顯示那一句的中文。下方播放器的 ▶ 也能繼續播講解。</p>
+    <p class="note">一邊聽講解，一邊看逐字稿；點句子顯示那一句的中文。</p>
     <div class="dlg hdlg host${SET.zh?'':' nozh'}${SET.hblind?' blind':''}" id="host"><p class="note">載入中…</p></div>`)}
     ${e.v.length?fold('rv','🔁 單字原句複習',e.v.length+' 個',`    <div class="tools"><button class="btn sun" id="rvPlay" type="button">▶ 播放單字複習</button></div>
     <p class="note">依序播放每個單字在對話裡的原句，每句後停一下讓你跟著說；點單字只播那一句。語速跟著下方播放器。</p>
@@ -469,8 +511,8 @@ function renderEp(e){
    ${sib.length?`<div class="sub">同主題的其他課</div><div class="sib">${sib.map(x=>`<a href="#ep-${x.n}">Ep ${x.n} ${esc(x.z)}</a>`).join('')}</div>`:''}
   </section></div>`;
  view.querySelectorAll('.fold').forEach(d=>d.addEventListener('toggle',()=>{FOLD.o[d.dataset.f]=d.open}));
- $('#pTitle').textContent=`Ep ${e.n} · ${e.z}`;$('#pShadow').setAttribute('aria-pressed',P.shadow);$('#pLoop').setAttribute('aria-pressed',P.loop);
- $('#pPlay').disabled=!hasAudio(e);$('#pShadow').disabled=!e.m;uiPlay();markLine();
+ $('#pShadow').setAttribute('aria-pressed',P.shadow);$('#pLoop').setAttribute('aria-pressed',P.loop);
+ trackUI();markLine();
  view.querySelector('.meta').onclick=ev=>{const a=ev.target.closest('[data-th]');if(a){ev.preventDefault();SET.home={q:'',th:a.dataset.th,lv:'',se:'',st:''};saveSet();location.hash=''}};
  $('#blind').onclick=ev=>{SET.blind=!SET.blind;saveSet();ev.currentTarget.setAttribute('aria-pressed',SET.blind);$('#dlg').classList.toggle('blind',SET.blind);$('#dlg').querySelectorAll('.show').forEach(x=>x.classList.remove('show'))};
  $('#zhT').onclick=$('#hzhT').onclick=()=>{SET.zh=!SET.zh;saveSet();['#zhT','#hzhT'].forEach(x=>$(x).setAttribute('aria-pressed',SET.zh));$('#dlg').classList.toggle('nozh',!SET.zh);$('#host').classList.toggle('nozh',!SET.zh);view.querySelectorAll('.ln.zs').forEach(x=>x.classList.remove('zs'))};
@@ -502,48 +544,34 @@ function sayWord(e,i){const li=lineOfWord(e,i);
  if(li<0){toast('對話裡沒有出現這個字');return}
  if(!e.m||!e.m[li]||!hasAudio(e)){toast('這一課沒有逐句時間點');return}
  playOne(e,li)}
-async function playOne(e,i){L.paused=false;stop();const my=++tok;P.fixed=true;HA.last=false;if(location.hash==='#ep-'+e.n){P.ep=e;P.line=i;markLine()}P.playing=true;uiPlay();
- do{if(!await seg(epSrc(e.n),e.m[i][0],e.m[i][1],SET.speed)||my!==tok)break;
-  if(P.loop){await sil((e.m[i][1]-e.m[i][0])/SET.speed+0.8);if(my!==tok)break}}while(P.loop&&my===tok);
+async function playOne(e,i){L.paused=false;stop();const my=++tok,here=onEp(e);P.fixed=true;if(here){P.ep=e;T.k='dg';P.line=i;markLine()}P.playing=true;if(here)trackUI();else uiPlay();mediaMeta(e);
+ do{if(!await seg(epSrc(e.n),e.m[i][0],e.m[i][1],SET.speed)||my!==tok)return;
+  if(here&&P.loop){await sil((e.m[i][1]-e.m[i][0])/SET.speed+0.8);if(my!==tok)return}}while(here&&P.loop&&my===tok);
  if(my===tok){P.playing=false;uiPlay()}}
 /* host commentary audio: host/aNNNN.mp3 = commentary + official word review, joined; aidx gives [commentary end, total] */
-const HA={idx:null,kind:'pb',pos:{},on:false,last:false};
+const HA={idx:null};
 let hidxP=null;const hostIdx=()=>hidxP||(hidxP=fetch('host/aidx.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(x=>HA.idx=x));
-const hostSrc=(n,k=HA.kind)=>ARC+pad(n)+k+'.mp3';const isHostSrc=()=>/(pb|rv)\.mp3$/.test(curSrc);
-/* standalone: each host file streams from archive.org; durations known for 1–60, otherwise learned when the file loads */
-HA.dur={};A.addEventListener('loadedmetadata',()=>{const m=curSrc.match(/_(\d{4})(pb|rv)\.mp3$/);if(m&&isFinite(A.duration)){const k=+m[1]+m[2];if(!HA.dur[k]){HA.dur[k]=A.duration;if(P.ep&&P.ep.n===+m[1])hpLab(P.ep)}}});
-const hDur=(n,k)=>{const x=HA.idx&&HA.idx[n];return HA.dur[n+k]||(x?(k==='pb'?x[0]:x[1]-x[0]):0)};
-const hRange=(n,k)=>[0,hDur(n,k)||36000];
 const hostAvail=n=>true;
-function hpLab(e){const h=$('#hk');if(h)h.querySelectorAll('button').forEach(b=>{const d=hDur(e.n,b.dataset.k);b.textContent=(b.dataset.k==='pb'?'🎙 主持人講解':'📖 單字複習音檔')+(d?' '+fmt(d):'')});hpUI()}
+const hostSrc=(n,k)=>ARC+pad(n)+k+'.mp3';
+const hostEnd=()=>null;
+const hDur=(n,k)=>{const x=HA.idx&&HA.idx[n];return x?(k==='pb'?x[0]:x[4]):0};
 function hpFill(e){const el=$('#hp');if(!el)return;
- if(HA.n!==e.n){HA.n=e.n;HA.kind='pb'}
- el.innerHTML=`<span class="seg" id="hk" role="group" aria-label="選擇音檔">${[['pb','🎙 主持人講解'],['rv','📖 單字複習音檔']].map(([k,t])=>{const r=hRange(e.n,k);return`<button type="button" data-k="${k}" aria-pressed="${HA.kind===k}">${t}${hDur(e.n,k)?' '+fmt(hDur(e.n,k)):''}</button>`}).join('')}</span>
-  <div class="pl1"><button class="play" id="hpPlay" type="button" aria-label="播放">▶</button><div class="prog"><input type="range" id="hpSeek" min="0" max="100" step="0.1" value="0" aria-label="講解播放進度"><div class="tm"><span id="hpCur">0:00</span><span id="hpDur">0:00</span></div></div></div>
-  <div class="pl2"><button class="ib" id="hpB" type="button" aria-label="倒退 10 秒">↺10</button><button class="ib" id="hpF" type="button" aria-label="快轉 10 秒">10↻</button><button class="ib" id="hpVol" type="button" aria-pressed="${!!SET.boost}" title="單字複習音檔音量加大" style="width:auto;padding:0 12px">🔊 ${SET.boost?'音量加大：開':'音量加大'}</button><p class="note">語速跟著下方播放器；關掉螢幕也會繼續播。「音量加大」會把單字複習音檔放大，但 iPhone 關掉螢幕時可能會停。</p></div>`;
- $('#hk').onclick=ev=>{const b=ev.target.closest('button');if(!b||b.dataset.k===HA.kind)return;const was=HA.on;if(was)stop();HA.kind=b.dataset.k;$('#hk').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));hpUI();if(was)playHost(e)};
- $('#hpPlay').onclick=()=>{if(HA.on)stop();else playHost(e)};
- const jump=d=>{const r=hRange(e.n,HA.kind);if(HA.on&&curSrc===hostSrc(e.n,HA.kind))A.currentTime=Math.min(r[1]-0.2,Math.max(r[0],A.currentTime+d));else{HA.pos[e.n+HA.kind]=Math.min(r[1]-0.2,Math.max(r[0],(HA.pos[e.n+HA.kind]??r[0])+d));hpUI()}};
- $('#hpVol').onclick=ev=>{SET.boost=!SET.boost;saveSet();boostSet();ev.currentTarget.setAttribute('aria-pressed',SET.boost);ev.currentTarget.textContent='🔊 '+(SET.boost?'音量加大：開':'音量加大');toast(SET.boost?'單字複習音檔音量加大':'音量恢復原本')};
- $('#hpB').onclick=()=>jump(-10);$('#hpF').onclick=()=>jump(10);
- $('#hpSeek').oninput=ev=>{const r=hRange(e.n,HA.kind),t=r[0]+(+ev.target.value);if(HA.on&&curSrc===hostSrc(e.n,HA.kind))A.currentTime=t;else{HA.pos[e.n+HA.kind]=t;hpUI()}};
- hpUI()}
-function hpUI(){const b=$('#hpPlay'),e=P.ep;if(!b||!e)return;const r=hRange(e.n,HA.kind);if(!r)return;
- b.textContent=HA.on?'⏸':'▶';b.setAttribute('aria-label',HA.on?'暫停講解':'播放講解');
- const t=(HA.on&&curSrc===hostSrc(e.n,HA.kind)?A.currentTime:(HA.pos[e.n+HA.kind]??r[0]))-r[0],s=$('#hpSeek');
- const d=hDur(e.n,HA.kind);s.max=Math.max(1,d||1);s.value=Math.max(0,t);$('#hpCur').textContent=fmt(t);$('#hpDur').textContent=d?fmt(d):'--:--'}
-async function playHost(e){const k=HA.kind,r=hRange(e.n,k);if(!r)return;
- L.paused=false;stop();const my=++tok;P.ep=e;P.fixed=true;HA.on=true;HA.last=true;HA.cur=e.n+k;P.playing=true;uiPlay();mediaMeta(e,k==='pb'?'主持人講解':'單字複習音檔');hpUI();
- let st=HA.pos[e.n+k]??r[0];if(st>=r[1]-0.3)st=r[0];
- const ok=await seg(hostSrc(e.n,k),st,k==='pb'?r[1]:null,SET.speed);
- if(my===tok){HA.on=false;P.playing=false;uiPlay();if(ok)delete HA.pos[e.n+k];hpUI()}}
+ if(!hostAvail(e.n)){el.innerHTML=`<p class="note" style="margin:0">這一課的講解音檔還沒放進網頁，暫時只能在 archive.org 另開分頁聽：</p><div class="row"><a class="btn" href="${ARC}${pad(e.n)}pb.mp3" target="_blank" rel="noopener">主持人講解 ↗</a><a class="btn" href="${ARC}${pad(e.n)}rv.mp3" target="_blank" rel="noopener">單字複習音檔 ↗</a></div>`;return}
+ el.innerHTML=`<div class="row" id="hk"><button class="btn" type="button" data-k="pb"></button><button class="btn" type="button" data-k="rv"></button><button class="btn" id="hpVol" type="button" aria-pressed="${!!SET.boost}">🔊 單字複習音量加大</button></div><p class="note">用畫面最下方的播放器播，可以在那裡切換「對話／主持人講解／單字複習」；三個各自記住聽到哪裡。「音量加大」只放大單字複習音檔；開了以後 iPhone 關掉螢幕可能會停。</p>`;
+ $('#hpVol').onclick=ev=>{SET.boost=!SET.boost;saveSet();boostSet();ev.currentTarget.setAttribute('aria-pressed',SET.boost);toast(SET.boost?'單字複習音檔音量加大':'音量恢復原本')};
+ $('#hk').onclick=ev=>{const b=ev.target.closest('button[data-k]');if(!b)return;const k=b.dataset.k;if(P.playing&&T.k===k)stop();else playHost(e,k)};
+ trackUI()}
+async function playHost(e,k){if(!hostAvail(e.n))return;
+ L.paused=false;stop();let st=startOf(e,k);const my=++tok;P.ep=e;P.fixed=false;P.line=-1;markLine();T.k=k;P.playing=true;trackUI();mediaMeta(e,PART[k]);
+ do{if(!await seg(hostSrc(e.n,k),st,hostEnd(e.n,k),SET.speed)||my!==tok)return;st=0;if(P.loop){await sil(1.5);if(my!==tok)return}}while(P.loop&&my===tok);
+ if(my===tok)endTrack(e,k)}
 /* 單字複習: each word's sentence from the dialogue, with a pause to repeat it */
 const RV={on:false};
 function rvOk(e,i){const li=lineOfWord(e,i);return li>=0&&!!e.m&&!!e.m[li]&&hasAudio(e)}
 function rvUI(){const b=$('#rvPlay');if(b)b.textContent=RV.on?'■ 停止複習':'▶ 播放單字複習'}
 function rvMark(i){const l=$('#rvl');if(!l)return;l.querySelectorAll('.rvw').forEach(x=>x.classList.toggle('cur',+x.dataset.r===i));
  const c=l.querySelector('.rvw.cur');if(c&&RV.on){const r=c.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-190)c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
-async function rvRun(e){L.paused=false;stop();const my=++tok;P.fixed=true;HA.last=false;P.ep=e;RV.on=true;rvUI();P.playing=true;uiPlay();
+async function rvRun(e){L.paused=false;stop();const my=++tok;P.fixed=true;P.ep=e;T.k='dg';RV.on=true;rvUI();P.playing=true;trackUI();mediaMeta(e,'單字原句複習');
  const idx=e.v.map((w,i)=>i).filter(i=>rvOk(e,i));
  for(const i of idx){const li=lineOfWord(e,i);rvMark(i);P.line=li;
   if(!await seg(epSrc(e.n),e.m[li][0],e.m[li][1],SET.speed)||my!==tok)return;
@@ -573,14 +601,14 @@ async function lsRun(){
   if(L.part==='dg'&&SET.ls.host!=='only'&&hasAudio(e)){mediaMeta(e);lsUI();
   if(SET.ls.mode==='shadow'&&e.m){for(let i=Math.max(0,L.line);i<e.m.length;i++){if(my!==tok)return;if(!e.m[i])continue;L.line=i;lsLine();
     if(!await seg(epSrc(e.n),e.m[i][0],e.m[i][1],SET.speed)||my!==tok)return;await sil((e.m[i][1]-e.m[i][0])/SET.speed+0.8);if(my!==tok)return}}
-  else{const ok=await seg(epSrc(e.n),L.resume||0,null,SET.speed);L.resume=0;if(!ok||my!==tok)return}
+  else{const ok=await seg(epSrc(e.n),L.resume||0,null,SET.speed);if(!ok||my!==tok)return;L.resume=0}
   L.line=-1;L.resume=0;
   if(++L.rep<SET.ls.rep){await sil(2);if(my!==tok)return;continue}
   L.rep=0}
   const hs=SET.ls.host==='only'?(hostAvail(e.n)?['pb','rv']:[]):lsParts(e);
-  for(const k of hs.slice(Math.max(0,hs.indexOf(L.part)))){if(L.part==='dg'&&SET.ls.host!=='only'){await sil(1.5);if(my!==tok)return}
-   L.part=k;L.line=-1;mediaMeta(e,PART[k]);lsUI();const r=hRange(e.n,k);
-   const ok=await seg(hostSrc(e.n,k),L.resume||r[0],k==='pb'?r[1]:null,SET.speed);L.resume=0;if(!ok||my!==tok)return}
+  for(const k of hs.slice(Math.max(0,hs.indexOf(L.part)))){const gap=L.part==='dg'&&SET.ls.host!=='only';L.part=k;if(gap){await sil(1.5);if(my!==tok)return}
+   L.line=-1;mediaMeta(e,PART[k]);lsUI();
+   const ok=await seg(hostSrc(e.n,k),L.resume||0,hostEnd(e.n,k),SET.speed);if(!ok||my!==tok)return;L.resume=0}
   L.part='dg';
   if(L.qi+1>=L.seq.length){if(SET.ls.ord==='once')break;L.qi=0;if(SET.ls.ord==='rand')shuffle(L.seq)}else L.qi++;
   if(SET.ls.gap){lsUI();await sil(SET.ls.gap);if(my!==tok)return}
